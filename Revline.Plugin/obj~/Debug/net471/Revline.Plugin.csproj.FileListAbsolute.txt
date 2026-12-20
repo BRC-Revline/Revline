@@ -1,0 +1,13 @@
+I:\Visual Studio Code\Revline\Revline.Plugin\bin~\Debug\net471\Revline.Plugin.dll
+I:\Visual Studio Code\Revline\Revline.Plugin\bin~\Debug\net471\Revline.Plugin.pdb
+I:\Visual Studio Code\Revline\Revline.Plugin\bin~\Debug\net471\System.IO.Compression.dll
+I:\Visual Studio Code\Revline\Revline.Plugin\bin~\Debug\net471\BombRushCamera.dll
+I:\Visual Studio Code\Revline\Revline.Plugin\bin~\Debug\net471\BombRushCamera.pdb
+I:\Visual Studio Code\Revline\Revline.Plugin\obj~\Debug\net471\Revline.Plugin.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.Plugin\obj~\Debug\net471\Revline.Plugin.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.Plugin\obj~\Debug\net471\Revline.Plugin.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.Plugin\obj~\Debug\net471\Revline.Plugin.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.Plugin\obj~\Debug\net471\Revline.Plugin.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.Plugin\obj~\Debug\net471\Revline..FD250DCE.Up2Date
+I:\Visual Studio Code\Revline\Revline.Plugin\obj~\Debug\net471\Revline.Plugin.dll
+I:\Visual Studio Code\Revline\Revline.Plugin\obj~\Debug\net471\Revline.Plugin.pdb
