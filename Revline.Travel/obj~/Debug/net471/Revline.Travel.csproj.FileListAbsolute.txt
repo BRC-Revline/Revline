@@ -1,0 +1,15 @@
+I:\Visual Studio Code\Revline\Revline.Travel\bin~\Debug\net471\Revline.Travel.dll
+I:\Visual Studio Code\Revline\Revline.Travel\bin~\Debug\net471\Revline.Travel.pdb
+I:\Visual Studio Code\Revline\Revline.Travel\bin~\Debug\net471\System.IO.Compression.dll
+I:\Visual Studio Code\Revline\Revline.Travel\bin~\Debug\net471\CommonAPI.dll
+I:\Visual Studio Code\Revline\Revline.Travel\bin~\Debug\net471\Revline.TrackToolbox.dll
+I:\Visual Studio Code\Revline\Revline.Travel\bin~\Debug\net471\CommonAPI.pdb
+I:\Visual Studio Code\Revline\Revline.Travel\bin~\Debug\net471\Revline.TrackToolbox.pdb
+I:\Visual Studio Code\Revline\Revline.Travel\obj~\Debug\net471\Revline.Travel.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.Travel\obj~\Debug\net471\Revline.Travel.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.Travel\obj~\Debug\net471\Revline.Travel.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.Travel\obj~\Debug\net471\Revline.Travel.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.Travel\obj~\Debug\net471\Revline.Travel.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.Travel\obj~\Debug\net471\Revline..75BF90E4.Up2Date
+I:\Visual Studio Code\Revline\Revline.Travel\obj~\Debug\net471\Revline.Travel.dll
+I:\Visual Studio Code\Revline\Revline.Travel\obj~\Debug\net471\Revline.Travel.pdb

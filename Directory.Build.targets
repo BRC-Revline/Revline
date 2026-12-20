@@ -1,0 +1,6 @@
+<Project>
+  <Target Name="ValidateBRCManagedPath" BeforeTargets="ResolveReferences" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(ManagedPath)' == ''" Text="Set BRCPath to the Bomb Rush Cyberfunk install folder or set BRCManagedPath to Bomb Rush Cyberfunk_Data\Managed." />
+    <Error Condition="'$(ManagedPath)' != '' and !Exists('$(ManagedPath)\Assembly-CSharp.dll')" Text="Assembly-CSharp.dll was not found under $(ManagedPath). Set BRCPath or BRCManagedPath to the correct location." />
+  </Target>
+</Project>

@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath>bin~</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj~</BaseIntermediateOutputPath>
+    <BRCManagedPath Condition="'$(BRCManagedPath)' == '' and '$(BRCPath)' != ''">$(BRCPath)\Bomb Rush Cyberfunk_Data\Managed</BRCManagedPath>
+    <ManagedPath Condition="'$(ManagedPath)' == ''">$(BRCManagedPath)</ManagedPath>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

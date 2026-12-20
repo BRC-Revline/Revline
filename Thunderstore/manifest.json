@@ -1,0 +1,13 @@
+{
+  "name": "Revline",
+  "version_number": "1.0.90",
+  "website_url": "https://github.com/AbsentmindedGCN/",
+  "description": "Are you the fastest kart racer in New Amsterdam?",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2100",
+    "LazyDuchess-CommonAPI-1.2.3",
+    "SlopBrew-MapStation-0.19.2",
+    "LazyDuchess-LD_CrewBoom-4.2.0",
+    "Freesoul-All_City_Network-1.0.1"
+  ]
+}

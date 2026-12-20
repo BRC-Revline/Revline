@@ -1,0 +1,9 @@
+I:\Visual Studio Code\Revline\Revline.UnlockedToolbox\bin~\Debug\net471\Revline.UnlockedToolbox.dll
+I:\Visual Studio Code\Revline\Revline.UnlockedToolbox\bin~\Debug\net471\Revline.UnlockedToolbox.pdb
+I:\Visual Studio Code\Revline\Revline.UnlockedToolbox\obj~\Debug\net471\Revline.UnlockedToolbox.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.UnlockedToolbox\obj~\Debug\net471\Revline.UnlockedToolbox.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.UnlockedToolbox\obj~\Debug\net471\Revline.UnlockedToolbox.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.UnlockedToolbox\obj~\Debug\net471\Revline.UnlockedToolbox.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.UnlockedToolbox\obj~\Debug\net471\Revline.UnlockedToolbox.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.UnlockedToolbox\obj~\Debug\net471\Revline.UnlockedToolbox.dll
+I:\Visual Studio Code\Revline\Revline.UnlockedToolbox\obj~\Debug\net471\Revline.UnlockedToolbox.pdb
