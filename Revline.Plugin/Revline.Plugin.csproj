@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net471</TargetFramework>
+    <AssemblyName>Revline.Plugin</AssemblyName>
+    <RootNamespace>Revline.Plugin</RootNamespace>
+    <Description>Revline arcade driving plugin.</Description>
+    <Version>0.1.3</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.*" />
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.27" IncludeAssets="compile" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Revline.BombRushCamera\Revline.BombRushCamera.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Revline.Revette\Revline.Revette.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Revline.CPURacer\Revline.CPURacer.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Revline.Common\Revline.Common.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Revline.TrackToolbox\Revline.TrackToolbox.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Revline.UnlockedToolbox\Revline.UnlockedToolbox.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Revline.Travel\Revline.Travel.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Revline.AllCityNetwork\Revline.AllCityNetwork.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\libs\BRC-CommonAPI\CommonAPI.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Revline.CarJackCompat\Revline.CarJackCompat.csproj" Private="false" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+      <Publicize>true</Publicize>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(ManagedPath)\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+	<Reference Include="UnityEngine.UI">
+		  <HintPath>$(ManagedPath)\UnityEngine.UI.dll</HintPath>
+		  <Private>false</Private>
+	</Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="assets\fonts\2051PLASTIC-ALP51.otf" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets\boostcharges\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets\items\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets\engines\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets\gfx\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="karts\*.whipremix" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CopyCarJackCompat" AfterTargets="Build">
+    <Copy SourceFiles="..\Revline.CarJackCompat\bin~\$(Configuration)\net471\CarJack.Common.dll" DestinationFiles="$(OutDir)Revline.CarJackCompat.dll" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
