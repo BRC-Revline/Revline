@@ -1,0 +1,12 @@
+I:\Visual Studio Code\Revline\Revline.Common\obj~\Debug\net471\Revline.Common.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.Common\obj~\Debug\net471\PluginInfo.cs
+I:\Visual Studio Code\Revline\Revline.Common\obj~\Debug\net471\Revline.Common.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.Common\obj~\Debug\net471\Revline.Common.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.Common\obj~\Debug\net471\Revline.Common.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.Common\obj~\Debug\net471\Revline.Common.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.Common\bin~\Debug\net471\Revline.Common.dll
+I:\Visual Studio Code\Revline\Revline.Common\bin~\Debug\net471\Revline.Common.pdb
+I:\Visual Studio Code\Revline\Revline.Common\bin~\Debug\net471\System.IO.Compression.dll
+I:\Visual Studio Code\Revline\Revline.Common\obj~\Debug\net471\Revline..1229810C.Up2Date
+I:\Visual Studio Code\Revline\Revline.Common\obj~\Debug\net471\Revline.Common.dll
+I:\Visual Studio Code\Revline\Revline.Common\obj~\Debug\net471\Revline.Common.pdb
