@@ -1,0 +1,16 @@
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\bin~\Debug\net471\Revline.BombRushCamera.dll
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\bin~\Debug\net471\Revline.BombRushCamera.pdb
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\bin~\Debug\net471\System.IO.Compression.dll
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\bin~\Debug\net471\CommonAPI.dll
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\bin~\Debug\net471\CommonAPI.pdb
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\obj~\Debug\net471\Revline.BombRushCamera.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\obj~\Debug\net471\PluginInfo.cs
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\obj~\Debug\net471\Revline.BombRushCamera.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\obj~\Debug\net471\Revline.BombRushCamera.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\obj~\Debug\net471\Revline.BombRushCamera.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\obj~\Debug\net471\Revline.BombRushCamera.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\obj~\Debug\net471\Revline..BC4E406D.Up2Date
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\obj~\Debug\net471\Revline.BombRushCamera.dll
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\obj~\Debug\net471\Revline.BombRushCamera.pdb
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\bin~\Debug\net471\Revline.TrackToolbox.dll
+I:\Visual Studio Code\Revline\Revline.BombRushCamera\bin~\Debug\net471\Revline.TrackToolbox.pdb
