@@ -1,0 +1,9 @@
+I:\Visual Studio Code\Revline\Revline.CarJackCompat\bin~\Debug\net471\CarJack.Common.dll
+I:\Visual Studio Code\Revline\Revline.CarJackCompat\bin~\Debug\net471\CarJack.Common.pdb
+I:\Visual Studio Code\Revline\Revline.CarJackCompat\obj~\Debug\net471\Revline.CarJackCompat.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.CarJackCompat\obj~\Debug\net471\Revline.CarJackCompat.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.CarJackCompat\obj~\Debug\net471\Revline.CarJackCompat.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.CarJackCompat\obj~\Debug\net471\Revline.CarJackCompat.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.CarJackCompat\obj~\Debug\net471\Revline.CarJackCompat.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.CarJackCompat\obj~\Debug\net471\CarJack.Common.dll
+I:\Visual Studio Code\Revline\Revline.CarJackCompat\obj~\Debug\net471\CarJack.Common.pdb

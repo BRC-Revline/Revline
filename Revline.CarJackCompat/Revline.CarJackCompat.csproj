@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net471</TargetFramework>
+    <AssemblyName>CarJack.Common</AssemblyName>
+    <RootNamespace>CarJack.Common</RootNamespace>
+    <Description>Revline compatibility types for CarJack-authored kart bundles.</Description>
+    <Version>1.0.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="bin~\**" />
+    <Compile Remove="obj~\**" />
+    <EmbeddedResource Remove="bin~\**" />
+    <EmbeddedResource Remove="obj~\**" />
+    <None Remove="bin~\**" />
+    <None Remove="obj~\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.27" IncludeAssets="compile" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
