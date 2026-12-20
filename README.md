@@ -1,6 +1,10 @@
 # Revline
 Are you the fastest kart racer in New Amsterdam?
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/BRC-Revline/Revline/refs/heads/main/Screenshots/20260925040941_1.jpg" alt="Rev Screenie" width="720">
+</p>
+
 ## Features:
 - Single Player Mission-Based Adventure Mode
 - Drop-In, Drop-Out Quick Online Races
