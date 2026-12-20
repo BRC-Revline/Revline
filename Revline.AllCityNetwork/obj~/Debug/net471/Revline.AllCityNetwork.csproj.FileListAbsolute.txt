@@ -1,0 +1,14 @@
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\bin~\Debug\net471\Revline.AllCityNetwork.dll
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\bin~\Debug\net471\Revline.AllCityNetwork.pdb
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\bin~\Debug\net471\System.IO.Compression.dll
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\bin~\Debug\net471\CommonAPI.dll
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\bin~\Debug\net471\CommonAPI.pdb
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\obj~\Debug\net471\Revline.AllCityNetwork.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\obj~\Debug\net471\PluginInfo.cs
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\obj~\Debug\net471\Revline.AllCityNetwork.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\obj~\Debug\net471\Revline.AllCityNetwork.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\obj~\Debug\net471\Revline.AllCityNetwork.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\obj~\Debug\net471\Revline.AllCityNetwork.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\obj~\Debug\net471\Revline..5EBB3D4A.Up2Date
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\obj~\Debug\net471\Revline.AllCityNetwork.dll
+I:\Visual Studio Code\Revline\Revline.AllCityNetwork\obj~\Debug\net471\Revline.AllCityNetwork.pdb
