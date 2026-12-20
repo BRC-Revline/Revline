@@ -1,0 +1,16 @@
+I:\Visual Studio Code\Revline\Revline.Music\bin~\Debug\net471\Revline.Music.dll
+I:\Visual Studio Code\Revline\Revline.Music\bin~\Debug\net471\Revline.Music.pdb
+I:\Visual Studio Code\Revline\Revline.Music\bin~\Debug\net471\System.IO.Compression.dll
+I:\Visual Studio Code\Revline\Revline.Music\bin~\Debug\net471\CommonAPI.dll
+I:\Visual Studio Code\Revline\Revline.Music\bin~\Debug\net471\CommonAPI.pdb
+I:\Visual Studio Code\Revline\Revline.Music\obj~\Debug\net471\Revline.Music.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.Music\obj~\Debug\net471\PluginInfo.cs
+I:\Visual Studio Code\Revline\Revline.Music\obj~\Debug\net471\Revline.Music.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.Music\obj~\Debug\net471\Revline.Music.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.Music\obj~\Debug\net471\Revline.Music.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.Music\obj~\Debug\net471\Revline.Music.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.Music\obj~\Debug\net471\Revline..206269BB.Up2Date
+I:\Visual Studio Code\Revline\Revline.Music\obj~\Debug\net471\Revline.Music.dll
+I:\Visual Studio Code\Revline\Revline.Music\obj~\Debug\net471\Revline.Music.pdb
+I:\Visual Studio Code\Revline\Revline.Music\bin~\Debug\net471\Revline.TrackToolbox.dll
+I:\Visual Studio Code\Revline\Revline.Music\bin~\Debug\net471\Revline.TrackToolbox.pdb

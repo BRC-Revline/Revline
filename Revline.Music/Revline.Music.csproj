@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net471</TargetFramework>
+    <AssemblyName>Revline.Music</AssemblyName>
+    <RootNamespace>Revline.Music</RootNamespace>
+    <Description>Revline music integration.</Description>
+    <Version>1.0.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="bin\**" />
+    <Compile Remove="obj\**" />
+    <Compile Remove="bin~\**" />
+    <Compile Remove="obj~\**" />
+    <EmbeddedResource Remove="bin\**" />
+    <EmbeddedResource Remove="obj\**" />
+    <EmbeddedResource Remove="bin~\**" />
+    <EmbeddedResource Remove="obj~\**" />
+    <None Remove="bin\**" />
+    <None Remove="obj\**" />
+    <None Remove="bin~\**" />
+    <None Remove="obj~\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.*" />
+    <PackageReference Include="BepInEx.PluginInfoProps" Version="1.*" />
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.27" IncludeAssets="compile" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Revline.Common\Revline.Common.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Revline.UnlockedToolbox\Revline.UnlockedToolbox.csproj" Private="false" ReferenceOutputAssembly="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+      <Publicize>true</Publicize>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="music\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+I:\Visual Studio Code\Revline\Revline.CPURacer\bin~\Debug\net471\Revline.CPURacer.dll
+I:\Visual Studio Code\Revline\Revline.CPURacer\bin~\Debug\net471\Revline.CPURacer.pdb
+I:\Visual Studio Code\Revline\Revline.CPURacer\bin~\Debug\net471\System.IO.Compression.dll
+I:\Visual Studio Code\Revline\Revline.CPURacer\bin~\Debug\net471\CommonAPI.dll
+I:\Visual Studio Code\Revline\Revline.CPURacer\bin~\Debug\net471\Revline.TrackToolbox.dll
+I:\Visual Studio Code\Revline\Revline.CPURacer\bin~\Debug\net471\CommonAPI.pdb
+I:\Visual Studio Code\Revline\Revline.CPURacer\bin~\Debug\net471\Revline.TrackToolbox.pdb
+I:\Visual Studio Code\Revline\Revline.CPURacer\obj~\Debug\net471\Revline.CPURacer.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.CPURacer\obj~\Debug\net471\Revline.CPURacer.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.CPURacer\obj~\Debug\net471\Revline.CPURacer.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.CPURacer\obj~\Debug\net471\Revline.CPURacer.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.CPURacer\obj~\Debug\net471\Revline.CPURacer.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.CPURacer\obj~\Debug\net471\Revline..43A158D0.Up2Date
+I:\Visual Studio Code\Revline\Revline.CPURacer\obj~\Debug\net471\Revline.CPURacer.dll
+I:\Visual Studio Code\Revline\Revline.CPURacer\obj~\Debug\net471\Revline.CPURacer.pdb
