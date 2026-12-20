@@ -1,0 +1,13 @@
+I:\Visual Studio Code\Revline\Revline.Revette\bin~\Debug\net471\Revline.Revette.dll
+I:\Visual Studio Code\Revline\Revline.Revette\bin~\Debug\net471\Revline.Revette.pdb
+I:\Visual Studio Code\Revline\Revline.Revette\obj~\Debug\net471\Revline.Revette.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.Revette\obj~\Debug\net471\Revline.Revette.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.Revette\obj~\Debug\net471\Revline.Revette.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.Revette\obj~\Debug\net471\Revline.Revette.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.Revette\obj~\Debug\net471\Revline.Revette.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.Revette\obj~\Debug\net471\Revline.Revette.dll
+I:\Visual Studio Code\Revline\Revline.Revette\obj~\Debug\net471\Revline.Revette.pdb
+I:\Visual Studio Code\Revline\Revline.Revette\bin~\Debug\net471\System.IO.Compression.dll
+I:\Visual Studio Code\Revline\Revline.Revette\bin~\Debug\net471\Revline.TrackToolbox.dll
+I:\Visual Studio Code\Revline\Revline.Revette\bin~\Debug\net471\Revline.TrackToolbox.pdb
+I:\Visual Studio Code\Revline\Revline.Revette\obj~\Debug\net471\Revline..2FC2F1A3.Up2Date

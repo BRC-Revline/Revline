@@ -1,0 +1,9 @@
+I:\Visual Studio Code\Revline\Revline.TrackToolbox\bin~\Debug\net471\Revline.TrackToolbox.dll
+I:\Visual Studio Code\Revline\Revline.TrackToolbox\bin~\Debug\net471\Revline.TrackToolbox.pdb
+I:\Visual Studio Code\Revline\Revline.TrackToolbox\obj~\Debug\net471\Revline.TrackToolbox.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.TrackToolbox\obj~\Debug\net471\Revline.TrackToolbox.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.TrackToolbox\obj~\Debug\net471\Revline.TrackToolbox.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.TrackToolbox\obj~\Debug\net471\Revline.TrackToolbox.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.TrackToolbox\obj~\Debug\net471\Revline.TrackToolbox.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.TrackToolbox\obj~\Debug\net471\Revline.TrackToolbox.dll
+I:\Visual Studio Code\Revline\Revline.TrackToolbox\obj~\Debug\net471\Revline.TrackToolbox.pdb
