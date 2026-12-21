@@ -130,6 +130,8 @@ namespace Revline.Revette
 
         private static bool PlayingAsCeline => PlayingAs(RevetteCharacter.GetCeline());
         private static bool PlayingAsRevette => RevetteCharacter.Get() != Characters.dj && PlayingAs(RevetteCharacter.Get());
+        private static bool SistersMadeUp => HasFlag(CelineSister) && (HasFlag(CelineAsPlayerLate) || HasFlag(RevetteAsPlayerLate));
+
         private static bool DjAvailable => HasFlag(CelineQuestDone) || HasFlag(CelineSister) || HasFlag(DjVellaMet) || (PlayingAsCeline && (HasFlag(RevetteVellaMet) || HasFlag(CelineMet)));
 
         private static bool HasFlag(string id) => PlayerData.Instance != null && PlayerData.Instance.HasStoryFlag(id);
@@ -429,6 +431,23 @@ namespace Revline.Revette
             return CreateNpc(name, character, spot.NPCPosition.position, spot.NPCPosition.rotation, spot.PlayerSnapPosition, spot.CutsceneCamera, canLookDown, createConversation, triggerRegion: region);
         }
 
+        private static readonly Vector3 DefaultRevetteKartSnapPosition = new Vector3(-74.34549f, -0.0000114f, 33.07181f);
+        private static readonly Quaternion DefaultRevetteKartSnapRotation = new Quaternion(0f, -0.8780118f, 0f, 0.4786392f);
+
+        private static Transform GetRevetteKartSnap(RevlineNPCSpot spot)
+        {
+            if (spot == null)
+                return null;
+            var kartSnap = spot.transform.Find("kartSnapPosition");
+            if (kartSnap == null)
+            {
+                kartSnap = new GameObject("kartSnapPosition").transform;
+                kartSnap.SetParent(spot.transform, false);
+                kartSnap.SetPositionAndRotation(DefaultRevetteKartSnapPosition, DefaultRevetteKartSnapRotation);
+            }
+            return kartSnap;
+        }
+
         private static CustomSequence CreateVellaRevetteConversation(GameObject camera, AudioSource voice)
         {
             var ending = HasFlag(CelineSister) || (PlayingAsCeline && HasFlag(CelineAsPlayerLate));
@@ -576,7 +595,7 @@ namespace Revline.Revette
                 finished += () => SetFlag(RevetteBrain);
             }
             if (lineParts.Count == 0)
-                lineParts.Add(new[] { "Do you know if she's okay?" });
+                lineParts.Add(HasFlag(RevetteBrain) ? RevetteBrainRepeatLines : new[] { "Do you know if she's okay?" });
             var voices = new string[CountLines(lineParts)];
             var voiceOffset = 0;
             foreach (var part in lineParts)
@@ -606,6 +625,15 @@ namespace Revline.Revette
             "A real one, too.",
             "Couldn't tell you whose it was.",
             "It's mine now, though!"
+        };
+
+        private static readonly string[] RevetteBrainRepeatLines =
+        {
+            "Hey, have you seen <color=\"yellow\">Cici</color> lately?",
+            "I'm getting kinda worried about her.",
+            "I hope she's doing okay.",
+            "I need to go talk to her, I think.",
+            "I dunno if she wants any company, though."
         };
 
         private static readonly string[] CiciLines =
@@ -642,6 +670,8 @@ namespace Revline.Revette
                 if (headLook != null)
                     headLook.WaitForNotice = true;
             }
+            else if (celineNpc != null && !HasFlag(CelineAloneSeen) && !HasFlag(CelineSister))
+                PlayStoryIdle(celineNpc, "redsitGroundIdle");
         }
 
         private static string GetCelineQuestIdle(RevlineNPCSpotId spot)
@@ -845,7 +875,7 @@ namespace Revline.Revette
             }
             if (!InKart && HasFlag(CelineSister))
                 return new RevlineNpcConversation(camera, "Celine", new[] { "Eh? Did you lose your kart racing for pinks?" }, voiceSource: voice, voiceClip: "cva-hehe");
-            if (HasFlag(CelineSister) && (HasFlag(CelineAsPlayerLate) || HasFlag(RevetteAsPlayerLate)))
+            if (SistersMadeUp)
                 return new RevlineNpcConversation(camera, "Celine", new[]
                 {
                     "Oh, hey.",
@@ -870,9 +900,16 @@ namespace Revline.Revette
             {
                 lineParts.Add(CelineAloneLines);
                 voiceParts.Add(CelineAloneVoices);
-                finished += () => SetFlag(CelineAloneSeen);
+                finished += () =>
+                {
+                    SetFlag(CelineAloneSeen);
+                    if (celineNpc != null)
+                        celineNpc.ResetIdleClip(null);
+                };
+                finished += () => Core.Instance?.UIManager?.ShowNotification("Celine is bothered by something. Go talk to <color=\"yellow\">Revette</color> and <color=\"yellow\">the DJ</color> to see what's up.");
             }
-            if (!HasFlag(CelineSister) && HasFlag(DjVellaMet) && (!final || !HasFlag(CelineDjSeen)))
+            var djLines = !HasFlag(CelineSister) && HasFlag(DjVellaMet) && (!final || !HasFlag(CelineDjSeen));
+            if (djLines)
             {
                 lineParts.Add(CelineDjLines);
                 voiceParts.Add(CelineDjVoices);
@@ -882,7 +919,7 @@ namespace Revline.Revette
             if (final)
             {
                 headDownLine = CountLines(lineParts) + 8;
-                lineParts.Add(CelineFinalLines);
+                lineParts.Add(djLines ? CelineFinalAfterDjLines : CelineFinalLines);
                 voiceParts.Add(CelineFinalVoices);
                 finished += () => SetFlag(CelineSister);
             }
@@ -916,7 +953,7 @@ namespace Revline.Revette
             "Sorry about earlier. People usually don't come down here.",
             "Have you been racing with <color=\"yellow\">my sister</color>?<br>It sounds like she enjoys your company.",
             "I honestly really miss racing with her.<br>She was the whole reason I got into this mess.",
-            "She found me in that old factory years ago when she was looking around for spare parts.",
+            "She found me in that <color=\"yellow\">old factory</color> years ago when she was looking around for spare parts.",
             "Of all the stuff she could've salvaged out of that dump, she dragged me out of there.",
             "Then it was just me and her, making the most of what we had.",
             "I guess she's always had a little more than me all along.",
@@ -924,6 +961,15 @@ namespace Revline.Revette
             "Keep an eye on her for me.",
             "I don't know if I'm ready to talk to her about it yet."
         };
+
+        private static readonly string[] CelineFinalAfterDjLines = CelineFinalTransition();
+
+        private static string[] CelineFinalTransition()
+        {
+            var lines = (string[])CelineFinalLines.Clone();
+            lines[0] = "...Actually, don't answer that.";
+            return lines;
+        }
 
         private static readonly string[] CelineFinalVoices = { "cva-boop-alt", null, null, "cva-sadboop" };
 
@@ -1027,7 +1073,7 @@ namespace Revline.Revette
 
         private static CustomSequence CreateVellaDjConversation(GameObject camera, AudioSource voice)
         {
-            var postGame = (HasFlag(RevetteBrain) || HasFlag(RevetteAsPlayerLate)) && HasFlag(CelineSister);
+            var postGame = SistersMadeUp;
             if (postGame && (PlayingAsRevette || PlayingAsCeline))
                 return new RevlineNpcConversation(camera, "DJ Cyber", PlayingAsRevette ? new[]
                 {
@@ -1052,30 +1098,20 @@ namespace Revline.Revette
                     SetFlag(DjVellaMet);
                     RevlineChallenges.Complete(RevlineChallenges.RockThatShit);
                 }, voiceSource: voice, lineVoices: PlayingAsRevette ? new[] { "dj-hm", null, null, "dj-hu", null, null, null, "dj-mmh" } : new[] { "dj-hm", null, null, "dj-mmh" });
-            if (!HasFlag(DjVellaMet))
-                return new RevlineNpcConversation(camera, "DJ Cyber", PlayingAsRevette ? new[]
-                {
-                    "Hey, Revette.",
-                    "The offer is still on the table if you're interested.",
-                    "If you ever change your mind, come find me."
-                } : PlayingAsCeline ? new[]
-                {
-                    "Hey, Celine.",
-                    "I've been meaning to talk to your sister again.",
-                    "About what we discussed earlier.",
-                    "...",
-                    "You haven't asked her yet?",
-                    "Can't say I blame you."
-                } : new[]
-                {
-                    "Revette's been trying to get ahold of me again, huh?",
-                    "Funny, I've offered to help her before.",
-                    "Seems that girl is interested in just about everything except her own past.",
-                    "Can't say I understand it."
-                }, () => SetFlag(DjVellaMet), voiceSource: voice, lineVoices: PlayingAsRevette || PlayingAsCeline ? new[] { "dj-hm" } : new[] { "dj-hm", null, "dj-hoh2", "dj-hu" });
             var lineParts = new System.Collections.Generic.List<string[]>();
             var voiceParts = new System.Collections.Generic.List<string[]>();
             Action finished = () => RevlineChallenges.Complete(RevlineChallenges.RockThatShit);
+            if (!HasFlag(DjVellaMet))
+            {
+                lineParts.Add(PlayingAsRevette ? DjFirstRevetteLines : PlayingAsCeline ? DjFirstCelineLines : DjFirstLines);
+                voiceParts.Add(PlayingAsRevette ? DjFirstRevetteVoices : PlayingAsCeline ? DjFirstCelineVoices : DjFirstVoices);
+                finished += () => SetFlag(DjVellaMet);
+                if (!postGame && !PlayingAsRevette && !PlayingAsCeline)
+                {
+                    lineParts.Add(new[] { "Hm..." });
+                    voiceParts.Add(new[] { "dj-hm" });
+                }
+            }
             if (!postGame)
             {
                 lineParts.Add(PlayingAsRevette ? DjDefaultRevetteLines : PlayingAsCeline ? DjDefaultCelineLines : DjDefaultLines);
@@ -1089,6 +1125,37 @@ namespace Revline.Revette
             }
             return new RevlineNpcConversation(camera, "DJ Cyber", JoinLines(lineParts), finished, voiceSource: voice, lineVoices: JoinVoices(lineParts, voiceParts));
         }
+
+        private static readonly string[] DjFirstLines =
+        {
+            "Revette's been trying to get ahold of me again, huh?",
+            "Funny, I've offered to help her before.",
+            "Seems that girl is interested in just about everything except her own past.",
+            "Can't say I understand it."
+        };
+
+        private static readonly string[] DjFirstVoices = { "dj-hm", null, "dj-hoh2", "dj-hu" };
+
+        private static readonly string[] DjFirstRevetteLines =
+        {
+            "Hey, Revette.",
+            "The offer is still on the table if you're interested.",
+            "If you ever change your mind, come find me."
+        };
+
+        private static readonly string[] DjFirstRevetteVoices = { "dj-hm" };
+
+        private static readonly string[] DjFirstCelineLines =
+        {
+            "Hey, Celine.",
+            "I've been meaning to talk to your sister again.",
+            "About what we discussed earlier.",
+            "...Hm?",
+            "You haven't asked her yet?",
+            "Can't say I blame you."
+        };
+
+        private static readonly string[] DjFirstCelineVoices = { "dj-hm", null, null, "dj-hu" };
 
         private static readonly string[] DjDefaultLines =
         {
@@ -1113,16 +1180,14 @@ namespace Revline.Revette
 
         private static readonly string[] DjDefaultCelineLines =
         {
-            "Used to watch you two race around down there.",
-            "Seems a little quieter these days.",
             "...",
             "Look, Celine.",
             "I didn't mean to come between you and your sister.",
-            "I thought you deserved to know.",
+            "I just thought you deserved to know.",
             "It wasn't my piece to share."
         };
 
-        private static readonly string[] DjDefaultCelineVoices = { "dj-hoh", null, null, null, null, null, "dj-mmh" };
+        private static readonly string[] DjDefaultCelineVoices = { null, null, null, null, "dj-mmh" };
 
         private static readonly string[] DjPostGameLines =
         {

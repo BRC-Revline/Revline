@@ -217,12 +217,14 @@ namespace Revline.Revette
             private float skipCardAlpha;
             private CanvasGroup skipCard;
             private float skipLogoAlpha;
+            private readonly List<AudioSource> mutedAmbience = new List<AudioSource>();
 
             internal void Initialize(RevetteManager owner)
             {
                 manager = owner;
                 CreateCanvas();
                 SetFade(1f);
+                MuteAmbience();
                 musicHeld = true;
                 RevlineRaceEvents.RaiseCreditsMusicRequested(CreditsMusicRequest.Hold);
             }
@@ -255,6 +257,7 @@ namespace Revline.Revette
                 {
                     sceneIntro = FindObjectOfType<RevlineVellaIntro>();
                     revetteSpot = manager.GetSpot(RevlineNPCSpotId.Revette);
+                    MuteAmbience();
                     CreateCamera();
                     introSequence.SetCamera(cameraObject);
                     ResolveShots();
@@ -323,6 +326,7 @@ namespace Revline.Revette
 
             private void Cleanup()
             {
+                UnmuteAmbience();
                 foreach (var actor in actors)
                 {
                     if (actor != null)
@@ -344,6 +348,45 @@ namespace Revline.Revette
                 if (introBundle != null)
                     introBundle.Unload(true);
                 introBundle = null;
+            }
+
+            private void MuteAmbience()
+            {
+                var audioManager = Core.Instance != null ? Core.Instance.AudioManager : null;
+                if (audioManager == null)
+                    return;
+                if (audioManager.ambienceAudioSources != null)
+                {
+                    foreach (var source in audioManager.ambienceAudioSources)
+                        MuteSource(source);
+                }
+                var ambienceIndex = (int)CarAudioSource.AudioTypes.Ambience;
+                var ambienceGroup = audioManager.mixerGroups != null && audioManager.mixerGroups.Length > ambienceIndex ? audioManager.mixerGroups[ambienceIndex] : null;
+                if (ambienceGroup == null)
+                    return;
+                foreach (var source in FindObjectsOfType<AudioSource>())
+                {
+                    if (source.outputAudioMixerGroup == ambienceGroup)
+                        MuteSource(source);
+                }
+            }
+
+            private void MuteSource(AudioSource source)
+            {
+                if (source == null || source.mute || mutedAmbience.Contains(source))
+                    return;
+                source.mute = true;
+                mutedAmbience.Add(source);
+            }
+
+            private void UnmuteAmbience()
+            {
+                foreach (var source in mutedAmbience)
+                {
+                    if (source != null)
+                        source.mute = false;
+                }
+                mutedAmbience.Clear();
             }
 
             private void LowerVolume(bool lower)
@@ -881,15 +924,18 @@ namespace Revline.Revette
 
             private void SpawnKart()
             {
-                var spot = sceneIntro != null ? sceneIntro.KartSnapPosition : null;
+                var spot = sceneIntro != null && sceneIntro.KartSnapPosition != null ? sceneIntro.KartSnapPosition : GetRevetteKartSnap(manager.GetSpot(RevlineNPCSpotId.Revette));
                 var entry = CarDatabase.PreferredRevKartEntry ?? CarDatabase.CanonicalRevKartEntry;
-                if (spot == null || entry == null)
+                if (entry == null)
                     return;
                 CarController.Config?.RefreshFavoriteColor();
                 var carObject = RevlineCarFactory.Instantiate(entry);
                 if (carObject == null)
                     return;
-                carObject.transform.SetPositionAndRotation(spot.position, spot.rotation);
+                if (spot != null)
+                    carObject.transform.SetPositionAndRotation(spot.position, spot.rotation);
+                else
+                    carObject.transform.SetPositionAndRotation(DefaultRevetteKartSnapPosition, DefaultRevetteKartSnapRotation);
                 kart = carObject.GetComponent<DrivableCar>();
                 if (kart == null)
                 {
