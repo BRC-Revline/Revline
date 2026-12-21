@@ -506,7 +506,7 @@ namespace Revline.Revette
             }
             if (PlayingAs(Characters.dj))
             {
-                if (HasFlag(CelineSister))
+                if (SistersMadeUp)
                     return new RevlineNpcConversation(camera, "Revette", new[]
                     {
                         "Heyo, DJ!",
@@ -571,13 +571,16 @@ namespace Revline.Revette
                 return new RevlineNpcConversation(camera, "Revette", PlayingAs(Characters.dj) ? new[] { "Cici was looking for some spare parts for her kart.", "Could you talk to the Oldhead over by <color=\"yellow\">the factory</color> and tell them to let me in?" } : CiciLines, voiceSource: voice, voiceClip: "rva-dialog2");
             var lineParts = new System.Collections.Generic.List<string[]>();
             Action finished = null;
-            var brain = HasFlag(CelineQuestDone) && (HasFlag(DjVellaMet) || HasFlag(RevetteBrain));
-            if (!HasFlag(CelineSister) && (!brain || !HasFlag(RevettePartsSeen)))
+            var brain = HasFlag(CelineQuestDone) && (HasFlag(DjVellaMet) || HasFlag(RevetteBrain) || HasFlag(CelineSister));
+            var parts = brain
+                ? !HasFlag(RevetteBrain) && !HasFlag(RevettePartsSeen)
+                : !HasFlag(CelineSister);
+            if (parts && !SistersMadeUp)
             {
                 lineParts.Add(RevettePartsLines);
                 finished += () => SetFlag(RevettePartsSeen);
             }
-            if (HasFlag(CelineSister))
+            if (SistersMadeUp)
             {
                 var name = GetCleanedPlayerName();
                 lineParts.Add(new[]
@@ -592,6 +595,7 @@ namespace Revline.Revette
             else if (brain && !HasFlag(RevetteBrain))
             {
                 lineParts.Add(RevetteBrainLines);
+                lineParts.Add(RevetteBrainBridgeLines);
                 finished += () => SetFlag(RevetteBrain);
             }
             if (lineParts.Count == 0)
@@ -600,7 +604,7 @@ namespace Revline.Revette
             var voiceOffset = 0;
             foreach (var part in lineParts)
             {
-                voices[voiceOffset] = HasFlag(CelineSister) ? "rva-supdude" : "rva-dialog2";
+                voices[voiceOffset] = SistersMadeUp ? "rva-supdude" : "rva-dialog2";
                 if (part == RevetteBrainLines && voiceOffset > 0)
                     voices[voiceOffset] = "rva-huh";
                 voiceOffset += part.Length;
@@ -612,8 +616,8 @@ namespace Revline.Revette
         {
             "I've been saving some parts for <color=\"yellow\">Cici</color>.",
             "Found 'em before those <color=\"yellow\">oldheads</color> blocked off the <color=\"yellow\">old factory</color>.",
-            "She'd probably know what to do with them.",
-            "She always says I have a one-track mind.",
+            "I still need to talk to the DJ about that.",
+            "He always says I have a one-track mind.",
             "That's not true though, I've got LOTS of tracks on my mind!"
         };
 
@@ -635,6 +639,15 @@ namespace Revline.Revette
             "I need to go talk to her, I think.",
             "I dunno if she wants any company, though."
         };
+
+        private static readonly string[] RevetteBrainBridgeLines = CreateRevetteBrainBridgeLines();
+
+        private static string[] CreateRevetteBrainBridgeLines()
+        {
+            var lines = (string[])RevetteBrainRepeatLines.Clone();
+            lines[0] = "Oh hey, have you seen <color=\"yellow\">Cici</color> lately?";
+            return lines;
+        }
 
         private static readonly string[] CiciLines =
         {
@@ -793,6 +806,7 @@ namespace Revline.Revette
                         SetFlag(RevetteVellaMet);
                         SetFlag(CelineMet);
                         MoveCeline();
+                        ShowCelineRanPopup();
                     }
                 }, voiceSource: voice, noticeLine: 0, voiceClip: "cva-boop", lineVoices: new[] { null, null, null, null, null, null, null, "cva-okay" });
             }
@@ -865,6 +879,7 @@ namespace Revline.Revette
                         SetFlag(DjCelineTold);
                     SetFlag(CelineMet);
                     MoveCeline();
+                    ShowCelineRanPopup();
                 }, voiceSource: voice, voiceClip: "cva-boop", noticeLine: 0, lineVoices: PlayingAs(Characters.dj) ? new[] { null, null, "cva-hurt", null, null, null, null, "cva-damaged" } : null);
             if (!HasFlag(CelineQuestDone))
             {
@@ -884,7 +899,7 @@ namespace Revline.Revette
                     "I'm gonna help Revs with some kart upgrades.",
                     "Hit me up if you wanna do some races later."
                 }, voiceSource: voice, voiceClip: "cva-boop-alt");
-            if (HasFlag(CelineSister) && HasFlag(DjCelineFinal))
+            if (HasFlag(CelineSister))
                 return new RevlineNpcConversation(camera, "Celine", new[]
                 {
                     "Oh, hey.",
@@ -892,11 +907,14 @@ namespace Revline.Revette
                     "I just need to think of what to say, I guess.",
                     "I wish I was better at this sort of thing."
                 }, voiceSource: voice, voiceClip: "cva-dialog1");
-            var final = HasFlag(CelineSister) || HasFlag(RevetteBrain);
+
+            // skip alone lines for final
+            var alone = !HasFlag(CelineSister) && !HasFlag(RevetteBrain) && (!HasFlag(DjVellaMet) || !HasFlag(CelineAloneSeen));
+            var final = !alone && (HasFlag(CelineSister) || HasFlag(RevetteBrain));
             var lineParts = new System.Collections.Generic.List<string[]>();
             var voiceParts = new System.Collections.Generic.List<string[]>();
             Action finished = null;
-            if (!HasFlag(CelineSister) && (!HasFlag(DjVellaMet) || !HasFlag(CelineAloneSeen)))
+            if (alone)
             {
                 lineParts.Add(CelineAloneLines);
                 voiceParts.Add(CelineAloneVoices);
@@ -918,12 +936,23 @@ namespace Revline.Revette
             var headDownLine = -1;
             if (final)
             {
-                headDownLine = CountLines(lineParts) + 8;
-                lineParts.Add(djLines ? CelineFinalAfterDjLines : CelineFinalLines);
-                voiceParts.Add(CelineFinalVoices);
-                finished += () => SetFlag(CelineSister);
+                var finalLines = djLines ? CelineFinalAfterDjLines : CelineFinalLines;
+                headDownLine = CountLines(lineParts) + System.Array.IndexOf(finalLines, "Sigh...");
+                lineParts.Add(finalLines);
+                voiceParts.Add(djLines ? CelineFinalAfterDjVoices : CelineFinalVoices);
+                finished += () =>
+                {
+                    SetFlag(CelineSister);
+                    if (celineNpc != null)
+                        celineNpc.ResetIdleClip(null);
+                };
             }
             return new RevlineNpcConversation(camera, "Celine", JoinLines(lineParts), finished, voiceSource: voice, headDownLine: headDownLine, lineVoices: JoinVoices(lineParts, voiceParts));
+        }
+
+        private static void ShowCelineRanPopup()
+        {
+            Core.Instance?.UIManager?.ShowNotification("Celine ran away. Keep an eye out for her around <color=\"yellow\">Vella</color>.");
         }
 
         private static readonly string[] CelineAloneLines =
@@ -940,9 +969,9 @@ namespace Revline.Revette
 
         private static readonly string[] CelineDjLines =
         {
-            "Huh? <color=\"yellow\">The DJ</color> is here?",
+            "Huh? <color=\"yellow\">The DJ</color> is still here?",
             "I figured he would've given up by now.",
-            "Has he said anything?"
+            "...Figures."
         };
 
         private static readonly string[] CelineDjVoices = { "cva-dialog1" };
@@ -950,28 +979,34 @@ namespace Revline.Revette
         private static readonly string[] CelineFinalLines =
         {
             "Oh, you again?",
-            "Sorry about earlier. People usually don't come down here.",
-            "Have you been racing with <color=\"yellow\">my sister</color>?<br>It sounds like she enjoys your company.",
-            "I honestly really miss racing with her.<br>She was the whole reason I got into this mess.",
+            "Sorry about earlier. I've been feeling off since <color=\"yellow\">the DJ</color> came here.",
+            "Something about him knowing her before I did.",
+            "Now it feels like every time I go to talk to her, he's there.",
+            "...",
+            "I miss racing with her.",
+            "She was the whole reason I got into racing in the first place.",
             "She found me in that <color=\"yellow\">old factory</color> years ago when she was looking around for spare parts.",
             "Of all the stuff she could've salvaged out of that dump, she dragged me out of there.",
             "Then it was just me and her, making the most of what we had.",
-            "I guess she's always had a little more than me all along.",
+            "I guess she's always had a little more than me.",
             "Sigh...",
-            "Keep an eye on her for me.",
-            "I don't know if I'm ready to talk to her about it yet."
+            "I don't want anything between us to change.",
+            "...But I don't know if I'm ready to talk to her about it yet.",
+            "Please keep an eye on her for me."
         };
 
-        private static readonly string[] CelineFinalAfterDjLines = CelineFinalTransition();
+        private static readonly string[] CelineFinalVoices = { "cva-boop-alt", null, null, null, null, "cva-sadboop" };
 
-        private static string[] CelineFinalTransition()
+        private static readonly string[] CelineFinalAfterDjLines = SkipFirst(CelineFinalLines);
+
+        private static readonly string[] CelineFinalAfterDjVoices = SkipFirst(CelineFinalVoices);
+
+        private static string[] SkipFirst(string[] source)
         {
-            var lines = (string[])CelineFinalLines.Clone();
-            lines[0] = "...Actually, don't answer that.";
+            var lines = new string[source.Length - 1];
+            System.Array.Copy(source, 1, lines, 0, lines.Length);
             return lines;
         }
-
-        private static readonly string[] CelineFinalVoices = { "cva-boop-alt", null, null, "cva-sadboop" };
 
         private static int CountLines(System.Collections.Generic.List<string[]> lineParts)
         {
