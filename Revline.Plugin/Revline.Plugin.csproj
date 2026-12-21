@@ -19,6 +19,7 @@
     <ProjectReference Include="..\Revline.BombRushCamera\Revline.BombRushCamera.csproj" Private="false" ReferenceOutputAssembly="true" />
     <ProjectReference Include="..\Revline.Revette\Revline.Revette.csproj" Private="false" ReferenceOutputAssembly="true" />
     <ProjectReference Include="..\Revline.CPURacer\Revline.CPURacer.csproj" Private="false" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Revline.ExpansionPak\Revline.ExpansionPak.csproj" Private="false" ReferenceOutputAssembly="true" />
     <ProjectReference Include="..\Revline.Common\Revline.Common.csproj" Private="false" ReferenceOutputAssembly="true" />
     <ProjectReference Include="..\Revline.TrackToolbox\Revline.TrackToolbox.csproj" Private="false" ReferenceOutputAssembly="true" />
     <ProjectReference Include="..\Revline.UnlockedToolbox\Revline.UnlockedToolbox.csproj" Private="false" ReferenceOutputAssembly="true" />

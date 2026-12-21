@@ -1,0 +1,9 @@
+I:\Visual Studio Code\Revline\Revline.ExpansionPak\bin~\Debug\net471\Revline.ExpansionPak.dll
+I:\Visual Studio Code\Revline\Revline.ExpansionPak\bin~\Debug\net471\Revline.ExpansionPak.pdb
+I:\Visual Studio Code\Revline\Revline.ExpansionPak\obj~\Debug\net471\Revline.ExpansionPak.csproj.AssemblyReference.cache
+I:\Visual Studio Code\Revline\Revline.ExpansionPak\obj~\Debug\net471\Revline.ExpansionPak.GeneratedMSBuildEditorConfig.editorconfig
+I:\Visual Studio Code\Revline\Revline.ExpansionPak\obj~\Debug\net471\Revline.ExpansionPak.AssemblyInfoInputs.cache
+I:\Visual Studio Code\Revline\Revline.ExpansionPak\obj~\Debug\net471\Revline.ExpansionPak.AssemblyInfo.cs
+I:\Visual Studio Code\Revline\Revline.ExpansionPak\obj~\Debug\net471\Revline.ExpansionPak.csproj.CoreCompileInputs.cache
+I:\Visual Studio Code\Revline\Revline.ExpansionPak\obj~\Debug\net471\Revline.ExpansionPak.dll
+I:\Visual Studio Code\Revline\Revline.ExpansionPak\obj~\Debug\net471\Revline.ExpansionPak.pdb

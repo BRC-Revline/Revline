@@ -1,10 +1,13 @@
 using BepInEx;
+using BepInEx.Bootstrap;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using Revline.ExpansionPak;
 
 namespace Revline.Plugin.TrackSelect
 {
@@ -77,9 +80,9 @@ namespace Revline.Plugin.TrackSelect
 
     internal static class TrackSets
     {
-        internal const int QuickRaceRevision = 1; // BUMP THIS, STOP ON YOUR RIGHT FOOT DON'T FORGET IT
+        internal static int QuickRaceRevision { get; private set; }
 
-        private static readonly string[] Tracks =
+        private static string[] Tracks =
         {
             "constructionsite",
             "sealine",
@@ -88,35 +91,11 @@ namespace Revline.Plugin.TrackSelect
             "reugendarx",
             "voidcircuit"
         };
-        
-        private static readonly string[] EncoreTracks =
-        {
-            // "franks"
-        };
 
-        private static readonly string[] CommunityTracks =
-        {
-            "spyro_3_realms",
-            "retroland"
-        };
-
-        private static readonly string[] CTRPack =
-        {
-            "skatersretreat",
-            "dingocanyon",
-            "nginlabs",
-            "papupyramid",
-            "polarpass",
-            "sewerspeedway",
-            "hotairskyway",
-            "rootubes"
-        };
-
-        private static readonly string[] MarioKartPack =
-        {
-            "cheeseland"
-            //neo bowser needs fixes
-        };
+        private static string[] EncoreTracks = Array.Empty<string>();
+        private static string[] CommunityTracks = Array.Empty<string>();
+        private static string[] CTRPack = Array.Empty<string>();
+        private static string[] MarioKartPack = Array.Empty<string>();
 
         internal static string[] RevlineTracks => Tracks;
 
@@ -125,11 +104,24 @@ namespace Revline.Plugin.TrackSelect
 
         static TrackSets()
         {
+            if (Chainloader.PluginInfos.ContainsKey(Plugin.ExpansionPakGuid))
+                LoadExpansionPak();
             Add(Tracks, TrackSet.Tracks);
             Add(CTRPack, TrackSet.CTRPack);
             Add(MarioKartPack, TrackSet.MarioKartPack);
             Add(EncoreTracks, TrackSet.EncoreTracks);
             Add(CommunityTracks, TrackSet.CommunityTracks);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static void LoadExpansionPak()
+        {
+            QuickRaceRevision = QuickRaceQueue.Revision;
+            Tracks = QuickRaceQueue.Tracks;
+            EncoreTracks = QuickRaceQueue.EncoreTracks;
+            CommunityTracks = QuickRaceQueue.CommunityTracks;
+            CTRPack = QuickRaceQueue.CTRPack;
+            MarioKartPack = QuickRaceQueue.MarioKartPack;
         }
 
         private static void Add(string[] names, TrackSet set)

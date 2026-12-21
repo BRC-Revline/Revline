@@ -23,6 +23,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Revline.Revette", "Revline.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Revline.CPURacer", "Revline.CPURacer\Revline.CPURacer.csproj", "{9513C578-91CB-43E3-A0D4-EEA614602299}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Revline.ExpansionPak", "Revline.ExpansionPak\Revline.ExpansionPak.csproj", "{4E7B2C19-8A35-4D61-9F07-3B5C8E2A6D14}"
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Revline.UnlockedToolbox", "Revline.UnlockedToolbox\Revline.UnlockedToolbox.csproj", "{6F2B8D41-3A7C-4E95-B1D2-8C4F0A6E9B53}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Revline.Travel", "Revline.Travel\Revline.Travel.csproj", "{B7D3E2A9-5C14-4F8B-9E63-1A2F4C8D7E05}"
@@ -75,6 +77,10 @@ Global
 		{9513C578-91CB-43E3-A0D4-EEA614602299}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9513C578-91CB-43E3-A0D4-EEA614602299}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9513C578-91CB-43E3-A0D4-EEA614602299}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4E7B2C19-8A35-4D61-9F07-3B5C8E2A6D14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E7B2C19-8A35-4D61-9F07-3B5C8E2A6D14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E7B2C19-8A35-4D61-9F07-3B5C8E2A6D14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E7B2C19-8A35-4D61-9F07-3B5C8E2A6D14}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6F2B8D41-3A7C-4E95-B1D2-8C4F0A6E9B53}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6F2B8D41-3A7C-4E95-B1D2-8C4F0A6E9B53}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6F2B8D41-3A7C-4E95-B1D2-8C4F0A6E9B53}.Release|Any CPU.ActiveCfg = Release|Any CPU

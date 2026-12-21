@@ -13,6 +13,7 @@ namespace Revline.Plugin
 {
     [BepInPlugin(PluginInfo.PLUGIN_GUID, PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
     [BepInDependency("CommonAPI", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInDependency(ExpansionPakGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("BombRushMP.Plugin", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("BombRushCamera", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("MapStation.Plugin", BepInDependency.DependencyFlags.SoftDependency)]
@@ -23,6 +24,10 @@ namespace Revline.Plugin
         private const string CarJackPluginGuid = "CarJack.Plugin";
         private const string CarJackCommonAssemblyName = "CarJack.Common";
         private const string CarJackCompatFileName = "Revline.CarJackCompat.dll";
+        internal const string ExpansionPakGuid = "Revline.ExpansionPak";
+        private const string ExpansionPakWarning = "You're missing the Revline Expansion Pak!";
+        private static bool _expansionPakWarningPending;
+        private static float _expansionPakWarningTime;
         internal const bool QuickExit = true;
         internal const bool UseRandomItems = true;
         internal const bool UseHoldItemAnimation = false;
@@ -141,6 +146,24 @@ namespace Revline.Plugin
             Patches.KartCameraZonePatch.Update();
             RevetteMessages.Update();
             RevlineOutfitLibrary.Update();
+            UpdateExpansionPakWarning();
+        }
+
+        private static void UpdateExpansionPakWarning()
+        {
+            if (!_expansionPakWarningPending)
+                return;
+            if (!RevetteMessages.CanDeliver())
+            {
+                _expansionPakWarningTime = 0f;
+                return;
+            }
+            _expansionPakWarningTime += UnityEngine.Time.deltaTime;
+            var core = Reptile.Core.Instance;
+            if (_expansionPakWarningTime < 1f || core == null || core.UIManager == null)
+                return;
+            _expansionPakWarningPending = false;
+            core.UIManager.ShowNotification(ExpansionPakWarning);
         }
 
         private void Awake()
@@ -150,6 +173,12 @@ namespace Revline.Plugin
 
             Logger.LogInfo("\n" + string.Join("\n", LoadingBanner) + "\n\n" + loadingMessage.PadLeft((LoadingBanner[0].Length + loadingMessage.Length) / 2) + "\n\n");
             Logger.LogInfo($"Loading {PluginInfo.PLUGIN_NAME} {PluginInfo.PLUGIN_VERSION}... this might take a sec!");
+
+            if (!Chainloader.PluginInfos.ContainsKey(ExpansionPakGuid))
+            {
+                Logger.LogWarning(ExpansionPakWarning);
+                _expansionPakWarningPending = true;
+            }
 
             var directory = Path.GetDirectoryName(Info.Location);
             RevlineItemAssets.Initialize();
