@@ -152,7 +152,7 @@ namespace Revline.AllCityNetwork
                     ClientController.Instance.Players != null &&
                     ClientController.Instance.Players.TryGetValue(playerId, out var player))
                 {
-                    var name = Utility.SanitizeDisplayName(MPUtility.GetPlayerDisplayName(player.ClientState));
+                    var name = Utility.SanitizeDisplayName(Utility.GetClientDisplayName(player.ClientState));
                     if (!string.IsNullOrWhiteSpace(name))
                         return name;
                 }
@@ -517,7 +517,7 @@ namespace Revline.AllCityNetwork
                     ClientController.Instance.Players != null &&
                     ClientController.Instance.Players.TryGetValue(hostId, out var player))
                 {
-                    var name = Utility.SanitizeDisplayName(MPUtility.GetPlayerDisplayName(player.ClientState));
+                    var name = Utility.SanitizeDisplayName(Utility.GetClientDisplayName(player.ClientState));
                     if (!string.IsNullOrWhiteSpace(name))
                         return name;
                 }

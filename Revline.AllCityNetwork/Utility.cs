@@ -1,9 +1,11 @@
 using BombRushMP.Common;
+using BombRushMP.Common.Packets;
 using BombRushMP.Plugin;
 using Reptile;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -15,6 +17,48 @@ namespace Revline.AllCityNetwork
         // network helpers
         private static readonly Regex SanitizeSpriteRx = new Regex(@"<sprite[^>]*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         private static readonly Regex SanitizeTagRx = new Regex(@"<[^>]+>", RegexOptions.Compiled);
+
+        private static bool _displayNameResolved;
+        private static Func<ClientState, bool, string> _displayNameFromStateForChat;
+        private static Func<ClientState, string> _displayNameFromState;
+        private static Func<string, string> _displayNameFromName;
+
+        public static string GetClientDisplayName(ClientState state)
+        {
+            if (state == null)
+                return null;
+            ResolveDisplayNameMethods();
+            try
+            {
+                if (_displayNameFromStateForChat != null)
+                    return _displayNameFromStateForChat(state, false);
+                if (_displayNameFromState != null)
+                    return _displayNameFromState(state);
+                if (_displayNameFromName != null)
+                    return _displayNameFromName(state.Name);
+            }
+            catch
+            {
+            }
+            return state.Name;
+        }
+
+        private static void ResolveDisplayNameMethods()
+        {
+            if (_displayNameResolved)
+                return;
+            _displayNameResolved = true;
+            var flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
+            var fromStateForChat = typeof(MPUtility).GetMethod("GetPlayerDisplayName", flags, null, new[] { typeof(ClientState), typeof(bool) }, null);
+            if (fromStateForChat != null && fromStateForChat.ReturnType == typeof(string))
+                _displayNameFromStateForChat = (Func<ClientState, bool, string>)Delegate.CreateDelegate(typeof(Func<ClientState, bool, string>), fromStateForChat);
+            var fromState = typeof(MPUtility).GetMethod("GetPlayerDisplayName", flags, null, new[] { typeof(ClientState) }, null);
+            if (fromState != null && fromState.ReturnType == typeof(string))
+                _displayNameFromState = (Func<ClientState, string>)Delegate.CreateDelegate(typeof(Func<ClientState, string>), fromState);
+            var fromName = typeof(MPUtility).GetMethod("GetPlayerDisplayName", flags, null, new[] { typeof(string) }, null);
+            if (fromName != null && fromName.ReturnType == typeof(string))
+                _displayNameFromName = (Func<string, string>)Delegate.CreateDelegate(typeof(Func<string, string>), fromName);
+        }
 
         public static Player GetPlayer(ushort playerId)
         {
@@ -48,7 +92,7 @@ namespace Revline.AllCityNetwork
                     return null;
                 if (!ClientController.Instance.Players.TryGetValue(ClientController.Instance.LocalID, out var player))
                     return null;
-                return SanitizeDisplayName(MPUtility.GetPlayerDisplayName(player.ClientState));
+                return SanitizeDisplayName(GetClientDisplayName(player.ClientState));
             }
             catch
             {
@@ -64,7 +108,7 @@ namespace Revline.AllCityNetwork
                     return null;
                 if (!ClientController.Instance.Players.TryGetValue(playerId, out var player))
                     return null;
-                return SanitizeDisplayName(MPUtility.GetPlayerDisplayName(player.ClientState));
+                return SanitizeDisplayName(GetClientDisplayName(player.ClientState));
             }
             catch
             {
@@ -80,7 +124,7 @@ namespace Revline.AllCityNetwork
                     return null;
                 if (!ClientController.Instance.Players.TryGetValue(playerId, out var player))
                     return null;
-                return MPUtility.GetPlayerDisplayName(player.ClientState);
+                return GetClientDisplayName(player.ClientState);
             }
             catch
             {
