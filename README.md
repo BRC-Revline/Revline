@@ -186,7 +186,7 @@ Revline is a free kart racer developed by fans of the game Bomb Rush Cyberfunk a
 This mod is built off the work of countless people and is under the GNU General Public License v2.0. Team Reptile (and relevant other parties) retain all rights to original characters, environments, and assets while new assets are property of the Revline development team.
 
 ## Building
-This repository contains the **source code only** for Revline. NO ASSETS ARE INCLUDED, so stuff might not build. To play Revline, please download the full release from Thunderstore.
+This repository contains the **source code only** for Revline. NO ASSETS ARE INCLUDED, so stuff might not build. To play Revline, please download the [full release from Thunderstore](https://thunderstore.io/c/bomb-rush-cyberfunk/p/PitCrew/Revline/).
 If you attempt to build, create a `BRCPath` environment variable on your system. The variable should point to the root directory of your Bomb Rush Cyberfunk installation. It’s used to locate the necessary DLLs (BRC's Assembly-CSharp.dll).
 
 ## LICENSE
