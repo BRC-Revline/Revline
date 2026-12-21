@@ -164,6 +164,35 @@ namespace Revline.Plugin.TrackSelect
             return TrackSelectMapStation.NormalizeName(separator >= 0 ? name.Substring(separator + 1) : name);
         }
 
+        internal static List<string> GetMissingQuickRaceTracks(List<TrackSelectEntry> entries)
+        {
+            var installed = new HashSet<string>();
+            if (entries != null)
+            {
+                for (var i = 0; i < entries.Count; i++)
+                {
+                    if (entries[i].StageId != int.MinValue)
+                        installed.Add(GetKey(entries[i]));
+                }
+            }
+            var missing = new List<string>();
+            AddMissing(Tracks, installed, missing);
+            AddMissing(EncoreTracks, installed, missing);
+            AddMissing(CommunityTracks, installed, missing);
+            AddMissing(CTRPack, installed, missing);
+            AddMissing(MarioKartPack, installed, missing);
+            return missing;
+        }
+
+        private static void AddMissing(string[] names, HashSet<string> installed, List<string> missing)
+        {
+            for (var i = 0; i < names.Length; i++)
+            {
+                if (!installed.Contains(TrackSelectMapStation.NormalizeName(names[i])))
+                    missing.Add(names[i]);
+            }
+        }
+
         // Everything but defined are pulled in Quick Race
         internal static bool InQuickRace(TrackSelectEntry entry)
         {

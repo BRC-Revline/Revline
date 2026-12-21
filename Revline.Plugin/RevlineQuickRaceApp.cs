@@ -119,9 +119,18 @@ namespace Revline.Plugin
                     guids.Add(RevlineGhostOnline.GetTrackInfo((Stage)entry.StageId).Guid);
                     names[entry.StageId] = entry.DisplayName;
                 }
+                ReportMissingTracks(TrackSets.GetMissingQuickRaceTracks(entries));
             }
             QuickRaceManager.QuickRaceRevision = TrackSets.QuickRaceRevision;
             quickRace.Begin(stages, guids, names);
+        }
+
+        private static void ReportMissingTracks(List<string> missing)
+        {
+            if (missing == null || missing.Count == 0)
+                return;
+            Plugin.LogWarning("You are missing track dependencies!!" + Environment.NewLine + "You are missing the following tracks:" + Environment.NewLine + string.Join(Environment.NewLine, missing));
+            Core.Instance?.UIManager?.ShowNotification("You are missing track dependencies. Please check the log.");
         }
 
         private static string GetPlayersLabel(QuickRaceManager quickRace)
