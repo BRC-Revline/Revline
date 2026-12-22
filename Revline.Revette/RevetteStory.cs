@@ -28,6 +28,8 @@ namespace Revline.Revette
         private const string CelineAloneSeen = "celine.alone.seen";
         private const string CelineDjSeen = "celine.dj.seen";
         private const string DjDefaultSeen = "dj.default.seen";
+        private const string RevetteTimeTrialsText = "revette.timetrials.text";
+        private const string CelineTimeTrialsText = "celine.timetrials.text";
 
         private static readonly Vector3 CrashSitePosition = new Vector3(-5.5315f, 16.2456f, 63.60f);
         private static readonly Quaternion CrashSiteRotation = Quaternion.Euler(0f, 221.7736f, 0f);
@@ -143,6 +145,12 @@ namespace Revline.Revette
                 return;
             data.SetStoryFlag(id);
             data.SaveIfDirty();
+        }
+
+        private static void QueueStoryText(string id)
+        {
+            SetFlag(id);
+            queueStoryMessage?.Invoke();
         }
 
         private void Spawn()
@@ -600,6 +608,8 @@ namespace Revline.Revette
             }
             if (lineParts.Count == 0)
                 lineParts.Add(HasFlag(RevetteBrain) ? RevetteBrainRepeatLines : new[] { "Do you know if she's okay?" });
+            if (lineParts.Contains(RevetteBrainBridgeLines) || lineParts.Contains(RevetteBrainRepeatLines))
+                finished += () => QueueStoryText(RevetteTimeTrialsText);
             var voices = new string[CountLines(lineParts)];
             var voiceOffset = 0;
             foreach (var part in lineParts)
@@ -945,6 +955,7 @@ namespace Revline.Revette
                     SetFlag(CelineSister);
                     if (celineNpc != null)
                         celineNpc.ResetIdleClip(null);
+                    QueueStoryText(CelineTimeTrialsText);
                 };
             }
             return new RevlineNpcConversation(camera, "Celine", JoinLines(lineParts), finished, voiceSource: voice, headDownLine: headDownLine, lineVoices: JoinVoices(lineParts, voiceParts));

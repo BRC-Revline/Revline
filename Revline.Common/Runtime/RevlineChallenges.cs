@@ -131,8 +131,10 @@ namespace Revline.Common
             new RevlineChallenge(NoBoostNoProblem, "Lemme Go Boostless", "Win without powerslide boosts", 5, "Win a race without using any powerslide boosts."),
             new RevlineChallenge(SmokestackStumble, "Smokestack Stumble", "Fall into the smokestack", 5, "Fall in. What did you think would happen?"),
             new RevlineChallenge(MaybeThisTime, "Maybe This Time", "x100 Time Trial Attempts", 5, "Play a total of 100 Time Trial attempts. You got this!"),
-            new RevlineChallenge(ThinkYoureFast, "Think You're Fast?", "Beat Revette's Ghosts", 10, "Beat all of Revette's ghost times in Time Trial mode."),
-            new RevlineChallenge(OkayYoureFast, "Okay. You're Fast", "Beat Celine's Ghosts", 25, "Beat all of Celine's ghost times in Time Trial mode.")
+            // new RevlineChallenge(ThinkYoureFast, "Think You're Fast?", "Beat Revette's Ghosts", 10, "Beat all of Revette's ghost times in Time Trial mode."),
+            // new RevlineChallenge(OkayYoureFast, "Okay. You're Fast", "Beat Celine's Ghosts", 25, "Beat all of Celine's ghost times in Time Trial mode.")
+            new RevlineChallenge(ThinkYoureFast, "Think You're Fast?", "Beat a Revette Ghost", 10, "Beat one of Revette's ghost times in Time Trial mode."),
+            new RevlineChallenge(OkayYoureFast, "Okay. You're Fast", "Beat a Celine Ghost", 25, "Beat one of Celine's ghost times in Time Trial mode.")
         };
 
         private static bool _raceActive;
@@ -367,13 +369,15 @@ namespace Revline.Common
             {
                 data.RevetteUnlocked = true;
                 data.UnlockKart(RevlineKartUnlocks.RevetteKart);
-                crew = "You beat all of Revette's Time Trial Ghosts!\nRevette has joined your crew!";
+                // crew = "You beat all of Revette's Time Trial Ghosts!\nRevette has joined your crew!";
+                crew = "You beat Revette's Time Trial Ghost!\nRevette has joined your crew!";
             }
             else if (id == OkayYoureFast)
             {
                 data.EvilRevetteUnlocked = true;
                 data.UnlockKart(RevlineKartUnlocks.CelineKart);
-                crew = "You beat all of Celine's Time Trial Ghosts!\nCeline has joined your crew!";
+                // crew = "You beat all of Celine's Time Trial Ghosts!\nCeline has joined your crew!";
+                crew = "You beat Celine's Time Trial Ghost!\nCeline has joined your crew!";
             }
             else if (id == MarkYourTerritory)
             {

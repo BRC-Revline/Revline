@@ -22,6 +22,8 @@ namespace Revline.Plugin
         private const float WelcomeOnFootDelay = 3f;
         private const float MessageOnFootDelay = 5f;
         private const int RacesPerHint = 5;
+        private const string RevetteTimeTrialsFlag = "revette.timetrials.text";
+        private const string CelineTimeTrialsFlag = "celine.timetrials.text";
 
         private struct Definition
         {
@@ -59,6 +61,22 @@ namespace Revline.Plugin
             // "Hey, do you wanna learn how to race?",
             // "Come back and talk to me if you want a tutorial on how to drive a kart super fast!");
             // "If you ever need any tips, text me!");
+
+        private static readonly Definition RevetteTimeTrials = new Definition(
+            "revline.revette.timetrials",
+            "Time trials",
+            "Hey, have you been doing your time trials?",
+            "Celine always used to do a lot of those!",
+            "Show me some good times and maybe we can hit the track together!");
+
+        private static readonly Definition CelineTimeTrials = new Definition(
+            "revline.evilrevette.timetrials",
+            "Thanks",
+            "Hey, I appreciate you finding me.",
+            "I'm going to do some <color=\"yellow\">time trials</color> to clear my head.",
+            "...As if it's not clear enough.",
+            "Maybe I'll see your name on the leaderboards.",
+            "I'd like to join your crew and race with you sometime.");
 
         private static readonly Definition AprilFools = new Definition(
             "revline.revette.aprilfools",
@@ -284,6 +302,11 @@ namespace Revline.Plugin
             RefreshPending();
         }
 
+        internal static void QueueStoryMessage()
+        {
+            RefreshPending();
+        }
+
         internal static void SendDebug()
         {
             Send(DebugMessage, false);
@@ -358,6 +381,16 @@ namespace Revline.Plugin
             if (CarController.BananaCodeEntered && !PlayerData.Instance.HasRevetteMessage(Banana.Id))
             {
                 SetPending(Banana, MessageOnFootDelay);
+                return;
+            }
+            if (PlayerData.Instance.HasStoryFlag(RevetteTimeTrialsFlag) && !PlayerData.Instance.HasRevetteMessage(RevetteTimeTrials.Id))
+            {
+                SetPending(RevetteTimeTrials, MessageOnFootDelay);
+                return;
+            }
+            if (PlayerData.Instance.HasStoryFlag(CelineTimeTrialsFlag) && !PlayerData.Instance.HasRevetteMessage(CelineTimeTrials.Id))
+            {
+                SetPending(CelineTimeTrials, MessageOnFootDelay);
                 return;
             }
             var now = System.DateTime.Now;
@@ -462,6 +495,16 @@ namespace Revline.Plugin
             if (Introduction.Id == id)
             {
                 definition = Introduction;
+                return true;
+            }
+            if (RevetteTimeTrials.Id == id)
+            {
+                definition = RevetteTimeTrials;
+                return true;
+            }
+            if (CelineTimeTrials.Id == id)
+            {
+                definition = CelineTimeTrials;
                 return true;
             }
             if (AprilFools.Id == id)

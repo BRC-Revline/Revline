@@ -14,6 +14,7 @@ namespace Revline.Plugin
     [BepInPlugin(PluginInfo.PLUGIN_GUID, PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
     [BepInDependency("CommonAPI", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency(ExpansionPakGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(CarJackPluginGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("BombRushMP.Plugin", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("BombRushCamera", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("MapStation.Plugin", BepInDependency.DependencyFlags.SoftDependency)]
@@ -268,7 +269,7 @@ namespace Revline.Plugin
                 LoadCompatibilityPlugins();
 
                 RevetteManager.IntroFont = TimeTrialManager.GetPlasticAlp50Font;
-                RevetteManager.Initialize(this, Config, Logger, RevetteMessages.QueueIntroduction, pitStop => TimeTrialManager.GoToTrackInKart((int)pitStop));
+                RevetteManager.Initialize(this, Config, Logger, RevetteMessages.QueueIntroduction, RevetteMessages.QueueStoryMessage, pitStop => TimeTrialManager.GoToTrackInKart((int)pitStop));
                 RevlineApp.SetReady();
                 if (!playerData.IsKartUnlocked(RevlineKartUnlocks.ContributorKart))
                     StartCoroutine(RevlineGhostOnline.CheckContributorKart());

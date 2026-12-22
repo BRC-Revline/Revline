@@ -110,6 +110,7 @@ namespace Revline.Revette
         }
         private static RevetteManager instance;
         private static Action sendIntroduction;
+        private static Action queueStoryMessage;
         private static Action<Stage> travelInKart;
 
         internal static void RefreshNpcVisibility()
@@ -179,7 +180,7 @@ namespace Revline.Revette
         private GameObject detachedWheel;
         private int generation;
 
-        public static void Initialize(MonoBehaviour owner, ConfigFile config, ManualLogSource log, Action sendIntroductionMessage, Action<Stage> travelInKartAction)
+        public static void Initialize(MonoBehaviour owner, ConfigFile config, ManualLogSource log, Action sendIntroductionMessage, Action queueStoryMessageAction, Action<Stage> travelInKartAction)
         {
             if (instance != null)
                 return;
@@ -188,6 +189,7 @@ namespace Revline.Revette
             var manager = new RevetteManager();
             manager.host = owner;
             sendIntroduction = sendIntroductionMessage;
+            queueStoryMessage = queueStoryMessageAction;
             travelInKart = travelInKartAction;
             manager.logger = log;
             instance = manager;
@@ -212,7 +214,7 @@ namespace Revline.Revette
             if (spawnRoutine == null || npcs.Count > 0)
                 return;
             var player = WorldHandler.instance != null ? WorldHandler.instance.GetCurrentPlayer() : null;
-            if (player == null || player.phoneLocked)
+            if (player == null || (player.phoneLocked && Utility.GetCurrentStage() != RevlineTaxiPatch.GetPitStopStage()))
                 return;
             host.StopCoroutine(spawnRoutine);
             spawnRoutine = null;
@@ -289,7 +291,7 @@ namespace Revline.Revette
                 player = WorldHandler.instance.GetCurrentPlayer();
                 if (player == null)
                     break;
-                if (!player.phoneLocked)
+                if (!player.phoneLocked || Utility.GetCurrentStage() == RevlineTaxiPatch.GetPitStopStage())
                 {
                     Spawn();
                     break;

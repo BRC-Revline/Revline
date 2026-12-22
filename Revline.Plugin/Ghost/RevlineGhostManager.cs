@@ -318,10 +318,33 @@ namespace Revline.Plugin.Ghost
             var data = Revline.Common.PlayerData.Instance;
             if (data == null)
                 return;
-            if (!data.IsChallengeCompleted(Revline.Common.RevlineChallenges.ThinkYoureFast) && HasBeatenAllPackagedGhosts("revette"))
+            // if (!data.IsChallengeCompleted(Revline.Common.RevlineChallenges.ThinkYoureFast) && HasBeatenAllPackagedGhosts("revette"))
+            //     Revline.Common.RevlineChallenges.Complete(Revline.Common.RevlineChallenges.ThinkYoureFast);
+            // if (!data.IsChallengeCompleted(Revline.Common.RevlineChallenges.OkayYoureFast) && HasBeatenAllPackagedGhosts("celine"))
+            //     Revline.Common.RevlineChallenges.Complete(Revline.Common.RevlineChallenges.OkayYoureFast);
+            if (!data.IsChallengeCompleted(Revline.Common.RevlineChallenges.ThinkYoureFast) && HasBeatenAnyPackagedGhost("revette"))
                 Revline.Common.RevlineChallenges.Complete(Revline.Common.RevlineChallenges.ThinkYoureFast);
-            if (!data.IsChallengeCompleted(Revline.Common.RevlineChallenges.OkayYoureFast) && HasBeatenAllPackagedGhosts("celine"))
+            if (!data.IsChallengeCompleted(Revline.Common.RevlineChallenges.OkayYoureFast) && HasBeatenAnyPackagedGhost("celine"))
                 Revline.Common.RevlineChallenges.Complete(Revline.Common.RevlineChallenges.OkayYoureFast);
+        }
+
+        private static bool HasBeatenAnyPackagedGhost(string suffix)
+        {
+            if (string.IsNullOrEmpty(_pluginGhostsDirectory))
+                return false;
+            var tracks = TrackSets.RevlineTracks;
+            for (var i = 0; i < tracks.Length; i++)
+            {
+                var stageId = TrackSelectMapStation.GetStageId(tracks[i]);
+                if (stageId == int.MinValue)
+                    continue;
+                if (!TryGetPackagedGhostTime(tracks[i], suffix, out var ghostTime))
+                    continue;
+                var personalBest = GetLocalPersonalBest((Stage)stageId).Ghost;
+                if (personalBest != null && personalBest.FinishTime < ghostTime)
+                    return true;
+            }
+            return false;
         }
 
         private static bool HasBeatenAllPackagedGhosts(string suffix)

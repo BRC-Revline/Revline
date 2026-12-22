@@ -16,7 +16,9 @@ namespace Revline.Plugin.Patches
         [HarmonyPostfix]
         private static void InitializeVisibility(ComboMascotSystem __instance)
         {
-            if (ForceComboMascotEnable && __instance.comboMascots != null &&
+            var marker = __instance.GetComponent<RevlineKartOnlyMascots>();
+            var force = ForceComboMascotEnable || (marker != null && PlayerData.Instance != null && !PlayerData.Instance.IsChallengeCompleted(RevlineChallenges.RoboPostReserves));
+            if (force && __instance.comboMascots != null &&
                 __instance.door1 != null && !__instance.door1.isActive)
             {
                 __instance.door1.MakeActive();
@@ -29,7 +31,6 @@ namespace Revline.Plugin.Patches
                 }
             }
 
-            var marker = __instance.GetComponent<RevlineKartOnlyMascots>();
             if (marker == null || !marker.isActiveAndEnabled || __instance.comboMascots == null)
                 return;
 

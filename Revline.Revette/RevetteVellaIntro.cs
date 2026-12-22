@@ -33,6 +33,42 @@ namespace Revline.Revette
             vellaIntro.Initialize(this);
         }
 
+        private static void ClearVellaGraffiti()
+        {
+            var worldHandler = WorldHandler.instance;
+            if (worldHandler == null || worldHandler.SceneObjectsRegister == null)
+                return;
+            foreach (var graf in worldHandler.SceneObjectsRegister.grafSpots)
+            {
+                if (graf == null || !graf.isOpen)
+                    continue;
+                graf.ResetFirstTime();
+                if (graf.topCrew == Crew.PLAYERS)
+                    graf.topCrew = Crew.NONE;
+                if (graf.bottomCrew == Crew.PLAYERS)
+                    graf.bottomCrew = Crew.NONE;
+                graf.SetDefaultData();
+                graf.SetState(GraffitiState.NONE);
+                graf.WriteToData();
+            }
+            var player = worldHandler.GetCurrentPlayer();
+            if (player != null)
+            {
+                player.rep = 0f;
+                player.SetRepLabel(0f);
+            }
+            var saveManager = Core.Instance != null ? Core.Instance.SaveManager : null;
+            if (saveManager != null && saveManager.CurrentSaveSlot != null && saveManager.CurrentSaveSlot.GetCurrentStageProgress() != null)
+            {
+                saveManager.CurrentSaveSlot.GetCurrentStageProgress().reputation = 0;
+                saveManager.CurrentSaveSlot.SetCurrentStageProgress(saveManager.CurrentSaveSlot.CurrentStage);
+                saveManager.SaveCurrentSaveSlotImmediate();
+            }
+            var data = PlayerData.Instance;
+            if (data != null && data.SetVellaGraffiti(0, worldHandler.totalREPInCurrentStage))
+                data.SaveIfDirty();
+        }
+
         private static void CancelIntroMusic()
         {
             if (!introMusicLingering)
@@ -244,6 +280,8 @@ namespace Revline.Revette
                 startRoutine = null;
                 if (finished || phase != Phase.Waiting || sequence != null)
                     yield break;
+                if (!HasFlag(VellaIntroSeen))
+                    ClearVellaGraffiti();
                 var controller = CarController.Instance;
                 if (controller != null && controller.CurrentCar != null)
                     controller.ExitCar();
