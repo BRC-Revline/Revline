@@ -9,7 +9,25 @@ namespace Revline.Common
 {
     public static class LegacyCarJackCompatibility
     {
+        // bell needs to rebuild w revline components, the gems STILL use carjack ffffffff
+        // temp caching fix for carjack compat
+        private static readonly Dictionary<GameObject, GameObject> ConvertedTemplates = new Dictionary<GameObject, GameObject>();
+
         public static GameObject InstantiateConverted(GameObject prefab)
+        {
+            if (!ConvertedTemplates.TryGetValue(prefab, out var template) || template == null)
+            {
+                template = ConvertPrefab(prefab);
+                template.name = prefab.name;
+                UnityEngine.Object.DontDestroyOnLoad(template);
+                ConvertedTemplates[prefab] = template;
+            }
+            var instance = UnityEngine.Object.Instantiate(template);
+            instance.name = prefab.name + "(Clone)";
+            return instance;
+        }
+
+        private static GameObject ConvertPrefab(GameObject prefab)
         {
             var wasActive = prefab.activeSelf;
             prefab.SetActive(false);

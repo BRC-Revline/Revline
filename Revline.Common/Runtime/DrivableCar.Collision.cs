@@ -589,14 +589,30 @@ namespace Revline.Common
                         _bodyRoadContactNormal = faceHit.normal;
                         _hasBodyRoadContact = true;
                     }
-                    if (speed < expectedSpeed && speed >= 0.01f)
-                        Rigidbody.velocity = velocity * (expectedSpeed / speed);
+                    if (speed < expectedSpeed && speed >= 0.01f && Vector3.Dot(velocity, _expectedPostStepVelocity) > 0f)
+                        Rigidbody.velocity = velocity * (Mathf.Min(expectedSpeed, speed + (other.impulse.magnitude / Rigidbody.mass)) / speed);
                     return;
                 }
             }
         }
 
         private const float ContactKnockbackAllowance = 2f;
+        // failsafe to actually cap knockback fr fr
+        private void ApplyHardVelocityLimit()
+        {
+            if (!ForceHardVelocityLimit || Rigidbody.isKinematic)
+                return;
+            var velocity = Rigidbody.velocity;
+            var speedSquared = velocity.sqrMagnitude;
+            if (float.IsNaN(speedSquared) || float.IsInfinity(speedSquared))
+            {
+                Rigidbody.velocity = Vector3.zero;
+                return;
+            }
+            var limit = Mathf.Max(GetNormalMaximumSpeed(), CTRMapNormalMaximumSpeed) * HardVelocityLimitMultiplier;
+            if (speedSquared > limit * limit)
+                Rigidbody.velocity = velocity * (limit / Mathf.Sqrt(speedSquared));
+        }
 
         private Vector3 CapContactKnockback(Collision other)
         {

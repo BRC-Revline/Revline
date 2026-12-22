@@ -68,7 +68,7 @@ namespace Revline.Plugin
             var rep = GraffitiRep;
             if (data.SetVellaGraffiti(rep, total))
                 data.SaveIfDirty();
-            if (rep >= total)
+            if (rep >= total && RevetteManager.PitStopUnlocked && !RevetteManager.VellaIntroPending)
                 RevlineChallenges.Complete(RevlineChallenges.MarkYourTerritory);
         }
 

@@ -370,6 +370,8 @@ namespace Revline.Common
         private const float BoostPanelReserveGainMultiplier = 0.845f;
         private const float PowerSlideReserveGainMultiplier = 0.9256f;
         private const bool  PauseReserveDrainOnBoostPads = true;
+        private const bool  ForceHardVelocityLimit = true;
+        private const float HardVelocityLimitMultiplier = 5.5f;
         private const float BoostPanelReserveSustainFloor = 0.25f;
         private const float ReserveBrakeDrainMultiplier = 2.25f;
         private const float WallReserveDrainInitialMultiplier = 2f;
@@ -1009,7 +1011,7 @@ namespace Revline.Common
                 return GetResolvedDriveSteerAxis() * (_isRevKart ? RevKartGroundSteerMultiplier : 1f);
             }
         }
-        public float VisualWheelSteerAxis => Driving && InputEnabled && !_respawning ? GetResolvedDriveSteerAxis() : 0f;
+        public float VisualWheelSteerAxis => Driving && InputEnabled && !_respawning ? _weightedSteerAxis : 0f;
 
 
         private CarPassengerSeat[] _passengerSeats;
@@ -1039,6 +1041,7 @@ namespace Revline.Common
         {
             if (Rigidbody == null)
                 return;
+            _seamContactModifier?.SetMotion(false, Vector3.zero, Vector3.zero, Vector3.zero, 0f, 0f);
             if (_networkTransformControlled)
             {
                 ClearGroundPlatform();
@@ -1047,6 +1050,7 @@ namespace Revline.Common
                     wheel.DoVisualGroundProbe();
                 return;
             }
+            ApplyHardVelocityLimit();
 #if PLUGIN
             UpdateDeathTeleportVoiceProbe();
             UpdateControllerRumble();
@@ -1219,6 +1223,8 @@ namespace Revline.Common
             _expectedPostStepVelocity = Rigidbody.velocity + ((_appliedGravityAcceleration + unityGravity) * Time.fixedDeltaTime);
             UpdateGroundPlatform();
             _expectedPostStepAngularVelocity = Rigidbody.angularVelocity;
+            if (!Rigidbody.isKinematic)
+                _seamContactModifier?.SetMotion(true, Rigidbody.velocity + ((_appliedGravityAcceleration + unityGravity) * Time.fixedDeltaTime), Rigidbody.angularVelocity, Rigidbody.worldCenterOfMass, Rigidbody.mass, Rigidbody.maxDepenetrationVelocity + ContactKnockbackAllowance);
 #if PLUGIN
             if (GetOutOfCarButtonNew && InCar)
             {

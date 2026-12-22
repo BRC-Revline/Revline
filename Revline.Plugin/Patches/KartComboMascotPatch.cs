@@ -75,6 +75,7 @@ namespace Revline.Plugin.Patches
             if (system.state == ComboMascotSystem.State.CHECKING_COMBO && mascot.state == ComboMascot.State.READY)
             {
                 mascot.SetState(ComboMascot.State.HIT);
+                __instance.AddBoostPadReserves();
                 var player = system.player;
                 if (system.IsCheckingComboMascots && HasMascotUI(player))
                 {

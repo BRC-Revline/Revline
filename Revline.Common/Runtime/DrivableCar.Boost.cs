@@ -716,6 +716,13 @@ namespace Revline.Common
             TriggerTurboPadBoost();
         }
 
+        public void AddBoostPadReserves()
+        {
+            if (_reserves <= 0f || _fireTier == FireTier.None)
+                return;
+            AddReserves(BoostPadReserveGain * BoostPanelReserveGainMultiplier, _fireTier, 0f);
+        }
+
         private void TriggerTestNitroBoost(bool countTowardsTotal = false, float reserveMultiplier = 1f, float reserveGain = BoostPadReserveGain)
         {
             TriggerPanelBoost(BoostPadSpeedMultiplier, reserveGain, DebugBoostDuration, DebugBoostInitialSpeedGain, DebugBoostAcceleration, FireTier.Sacred, FireVisualLevel.Sacred, countTowardsTotal, reserveMultiplier);

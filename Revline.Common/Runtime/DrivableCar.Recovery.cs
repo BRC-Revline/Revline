@@ -31,6 +31,7 @@ namespace Revline.Common
                 if (_autoRecoveryTimer <= 0f)
                 {
                     _autoRecoveryTimer = AutoRecoveryTime;
+                    ResetMotionForRespawn();
                     PlaceAtLastSafeLocation();
                 }
             }

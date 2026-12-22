@@ -99,6 +99,7 @@ namespace Revline.Common
             }
             // FUCK FUCK FUCK DO NOT TOUCH THIS IM DONE ITS FINE RAISING WILL MAKE KART POP UP
             Rigidbody.maxDepenetrationVelocity = 1.25f;
+            GroundMask &= ~((1 << Layers.Junk) | (1 << Layers.NonCollidingJunk));
             Wheels = Chassis.GetComponentsInChildren<CarWheel>();
             _isRevKart = true;
             _baseRigidbodyMass = Rigidbody.mass;

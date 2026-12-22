@@ -587,7 +587,7 @@ namespace Revline.Common
                 player.phone.TurnOff(false);
             player.StopHoldSpraycan();
             player.characterVisual.SetPhone(false);
-            car.GroundMask = player.motor.groundDetection.groundMask;
+            car.GroundMask = player.motor.groundDetection.groundMask & ~((1 << Layers.Junk) | (1 << Layers.NonCollidingJunk));
             player.DisablePlayer();
             player.CompletelyStop();
             player.gameObject.SetActive(false);

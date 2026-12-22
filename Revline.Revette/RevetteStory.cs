@@ -43,7 +43,7 @@ namespace Revline.Revette
         private static readonly string[][] CelineQuest =
         {
             new[] { "...Can you not take a hint?", "Leave me alone, okay?" },
-            new[] { "Don't you have somewhere else to be?", "Go race with Revette or something.", "What do you want from me...?" },
+            new[] { "Don't you have somewhere else to be?", "Go race with <color=\"yellow\">Revette</color> or something.", "What do you want from me...?" },
             new[] { "Did I say something wrong earlier?", "No...?", "Then what do you want from me?" },
             new[] { "Hey...?", "You uh... just want to talk, huh?", "...I didn't think anyone would bother.", "I'm gonna head to my place.", "You can stop by, I guess." }
         };
@@ -408,6 +408,8 @@ namespace Revline.Revette
 
         private void SpawnVellaCity()
         {
+            if (!PitStopUnlocked)
+                Core.Instance?.UIManager?.ShowNotification("You're not supposed to be here yet. Go talk to <color=\"yellow\">Revette</color> in <color=\"yellow\">Hideout</color>.");
             spots.Clear();
             foreach (var spot in UnityEngine.Object.FindObjectsOfType<RevlineNPCSpot>())
             {
@@ -963,7 +965,7 @@ namespace Revline.Revette
 
         private static void ShowCelineRanPopup()
         {
-            Core.Instance?.UIManager?.ShowNotification("Celine ran away. Keep an eye out for her around <color=\"yellow\">Vella</color>.");
+            Core.Instance?.UIManager?.ShowNotification("<color=\"yellow\">Celine</color> ran away. Look for her around <color=\"yellow\">Vella City</color>.");
         }
 
         private static readonly string[] CelineAloneLines =

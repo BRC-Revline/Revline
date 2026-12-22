@@ -31,6 +31,13 @@ namespace Revline.Common
         private WallNormals _floorWalls;
         private WheelSurfaces _floorWheels;
         private bool _floorWheelSupported;
+        private int _motionVersion;
+        private bool _motionActive;
+        private Vector3 _motionVelocity;
+        private Vector3 _motionAngularVelocity;
+        private Vector3 _motionCenterOfMass;
+        private float _motionMass;
+        private float _motionAllowedSpeed;
 
         internal struct WallNormals
         {
@@ -339,6 +346,63 @@ namespace Revline.Common
             Interlocked.Increment(ref _floorVersion);
         }
 
+        public void SetMotion(bool active, Vector3 velocity, Vector3 angularVelocity, Vector3 centerOfMass, float mass, float allowedSpeed)
+        {
+            Interlocked.Increment(ref _motionVersion);
+            _motionActive = active;
+            _motionVelocity = velocity;
+            _motionAngularVelocity = angularVelocity;
+            _motionCenterOfMass = centerOfMass;
+            _motionMass = mass;
+            _motionAllowedSpeed = allowedSpeed;
+            Interlocked.Increment(ref _motionVersion);
+        }
+
+        private bool TryReadMotion(out Vector3 velocity, out Vector3 angularVelocity, out Vector3 centerOfMass, out float mass, out float allowedSpeed)
+        {
+            for (var attempt = 0; attempt < 3; attempt++)
+            {
+                var version = Volatile.Read(ref _motionVersion);
+                if ((version & 1) != 0)
+                    continue;
+                var active = _motionActive;
+                velocity = _motionVelocity;
+                angularVelocity = _motionAngularVelocity;
+                centerOfMass = _motionCenterOfMass;
+                mass = _motionMass;
+                allowedSpeed = _motionAllowedSpeed;
+                Thread.MemoryBarrier();
+                if (version == Volatile.Read(ref _motionVersion))
+                    return active;
+            }
+            velocity = Vector3.zero;
+            angularVelocity = Vector3.zero;
+            centerOfMass = Vector3.zero;
+            mass = 0f;
+            allowedSpeed = 0f;
+            return false;
+        }
+
+        private void CapContactImpulses(ModifiableContactPair pair, bool firstIsKart)
+        {
+            if (pair.contactCount == 0 || (firstIsKart ? pair.otherBodyInstanceID : pair.bodyInstanceID) != 0)
+                return;
+            if (!TryReadMotion(out var velocity, out var angularVelocity, out var centerOfMass, out var mass, out var allowedSpeed) || mass <= 0f)
+                return;
+            var share = mass / pair.contactCount;
+            for (var contactIndex = 0; contactIndex < pair.contactCount; contactIndex++)
+            {
+                var contactNormal = pair.GetNormal(contactIndex);
+                var normalMagnitude = contactNormal.magnitude;
+                if (normalMagnitude < 0.0001f)
+                    continue;
+                var push = (firstIsKart ? contactNormal : -contactNormal) / normalMagnitude;
+                var pointVelocity = velocity + Vector3.Cross(angularVelocity, pair.GetPoint(contactIndex) - centerOfMass);
+                var approachSpeed = Mathf.Max(0f, -Vector3.Dot(pointVelocity, push));
+                pair.SetMaxImpulse(contactIndex, share * (approachSpeed + allowedSpeed));
+            }
+        }
+
         private bool TryReadFloor(out Vector3 point, out Vector3 normal, out float underBodyHeight, out WallNormals walls, out WheelSurfaces wheels, out bool wheelSupported, out int step)
         {
             for (var attempt = 0; attempt < 3; attempt++)
@@ -376,6 +440,7 @@ namespace Revline.Common
             _disposed = true;
             ClearRider();
             SetFloor(false, Vector3.zero, Vector3.up, 0f);
+            SetMotion(false, Vector3.zero, Vector3.zero, Vector3.zero, 0f, 0f);
             for (var i = 0; i < _colliderIds.Length; i++)
             {
                 SeamContactModifier removed;
@@ -502,8 +567,13 @@ namespace Revline.Common
                     continue;
                 }
 
-                if (modifier == null || WallSurfaces.ContainsKey(surfaceInstanceId))
+                if (modifier == null)
                     continue;
+                if (WallSurfaces.ContainsKey(surfaceInstanceId))
+                {
+                    modifier.CapContactImpulses(pair, firstIsKart);
+                    continue;
+                }
                 var hasFloor = modifier.TryReadFloor(out var floorPoint, out var floorNormal, out var underBodyHeight, out var walls, out var wheels, out var wheelSupported, out var step);
                 if (hasFloor)
                 {
@@ -543,6 +613,7 @@ namespace Revline.Common
                         otherInverseInertiaScale = firstIsKart ? 1f : 0f
                     };
                 }
+                modifier.CapContactImpulses(pair, firstIsKart);
             }
         }
 

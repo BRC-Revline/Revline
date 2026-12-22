@@ -59,8 +59,11 @@ namespace Revline.Plugin
             kart.name = PreviewName;
             kart.transform.localPosition = Vector3.zero;
             kart.transform.localRotation = Quaternion.identity;
-            foreach (var recolorableCar in kart.GetComponentsInChildren<Revline.Common.WhipRemix.RecolorableCar>(true))
-                DestroyImmediate(recolorableCar);
+            foreach (var behaviour in kart.GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                if (behaviour.GetType().Name == "RecolorableCar")
+                    DestroyImmediate(behaviour);
+            }
             foreach (var behaviour in kart.GetComponentsInChildren<MonoBehaviour>(true))
                 DestroyImmediate(behaviour);
             foreach (var collider in kart.GetComponentsInChildren<Collider>(true))

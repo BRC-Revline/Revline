@@ -22,7 +22,7 @@ namespace Revline.Revette
         private RevlineNpc vellaRevette;
         private VellaIntroPlayer vellaIntro;
 
-        private static bool VellaIntroPending => CarController.TestIntroCodeEntered ||
+        public static bool VellaIntroPending => CarController.TestIntroCodeEntered ||
             (!HasFlag(VellaIntroSeen) && !HasFlag(RevetteVellaMet) && !HasFlag(CelineMet) && !HasFlag(CelineSister) && !HasFlag(DjVellaMet));
 
         private void PrepareVellaIntro()
