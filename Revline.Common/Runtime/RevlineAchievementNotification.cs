@@ -204,9 +204,7 @@ namespace Revline.Common
 
         private void Begin(string message)
         {
-            var sourceCanvas = _sourceText.GetComponentInParent<Canvas>(true);
-            var sourceScale = sourceCanvas != null ? sourceCanvas.rootCanvas.scaleFactor : _canvas.scaleFactor;
-            var scale = sourceScale / Mathf.Max(0.0001f, _canvas.scaleFactor);
+            var scale = GetReferenceScale(_sourceText.GetComponentInParent<Canvas>(true));
             _text.fontSize = _sourceText.fontSize * scale;
             _text.text = message;
             _bannerHeight = BannerHeight + Mathf.Max(0f, _text.GetPreferredValues(message).y - _text.GetPreferredValues("A").y);
@@ -216,6 +214,21 @@ namespace Revline.Common
             _banner.gameObject.SetActive(true);
             NextState(1);
             PlayUnlockSound();
+        }
+
+        private static float GetReferenceScale(Canvas sourceCanvas)
+        {
+            var scaler = sourceCanvas != null ? sourceCanvas.rootCanvas.GetComponent<CanvasScaler>() : null;
+            if (scaler == null)
+                return 1f;
+            if (scaler.uiScaleMode == CanvasScaler.ScaleMode.ConstantPixelSize)
+                return scaler.scaleFactor;
+            if (scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize)
+                return 1f;
+            var reference = scaler.referenceResolution;
+            var widthScale = Mathf.Log(1920f / Mathf.Max(1f, reference.x), 2f);
+            var heightScale = Mathf.Log(1080f / Mathf.Max(1f, reference.y), 2f);
+            return Mathf.Pow(2f, Mathf.Lerp(widthScale, heightScale, scaler.matchWidthOrHeight));
         }
 
         private void NextState(int state)

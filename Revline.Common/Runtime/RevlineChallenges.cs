@@ -25,6 +25,7 @@ namespace Revline.Common
         public const string MarkYourTerritory = "mark_your_territory";
         public const string OhItsHer = "oh_its_her";
         public const string RockThatShit = "rock_that_shit";
+        public const string SisterlyLove = "sisterly_love";
         public const string WhereItStarted = "where_it_started";
         public const string RoboPostReserves = "robo_post_reserves";
         public const string SpinCycle = "spin_cycle";
@@ -87,6 +88,7 @@ namespace Revline.Common
             new RevlineChallenge(MarkYourTerritory, "Mark Your Territory", "Hit all graffiti spots in Vella City", 50, "Hit all graffiti spots in Vella City. You've hit {0:000}/{1:000}."),
             new RevlineChallenge(OhItsHer, "Familiar Faces", "Befriend Revette's sister", 50, "Find and speak with Celine throughout Vella City."),
             new RevlineChallenge(RockThatShit, "Rock That Shit", "Find the DJ in Vella City", 25, "Speak with the DJ in Vella after befriending Celine."),
+            new RevlineChallenge(SisterlyLove, "Sisterly Love", "Complete the story", 50, "Speak with Celine in her hideout as Revette."),
             new RevlineChallenge(RoboPostReserves, "ROBO-Post Rush", "Open the ROBO-Post", 25, "Hit all five ROBO-Post mascots in a boost combo."),
             new RevlineChallenge(WhereItStarted, "Where It Started", "Open the old factory", 25, "Open the dilapidated factory in Vella City."),
             new RevlineChallenge(SpinCycle, "The Spin Cycle", "Spinout by failing a drift", 5, "Spinout by holding a drift inwards too long."),

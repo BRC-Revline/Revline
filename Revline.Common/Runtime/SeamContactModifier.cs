@@ -399,7 +399,7 @@ namespace Revline.Common
                 var push = (firstIsKart ? contactNormal : -contactNormal) / normalMagnitude;
                 var pointVelocity = velocity + Vector3.Cross(angularVelocity, pair.GetPoint(contactIndex) - centerOfMass);
                 var approachSpeed = Mathf.Max(0f, -Vector3.Dot(pointVelocity, push));
-                pair.SetMaxImpulse(contactIndex, share * (approachSpeed + allowedSpeed));
+                pair.SetMaxImpulse(contactIndex, (mass * approachSpeed) + (share * allowedSpeed));
             }
         }
 

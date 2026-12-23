@@ -16,6 +16,7 @@ namespace Revline.Travel
             harmony.CreateClassProcessor(typeof(RevlineTaxiPatch.ArrivalPatch)).Patch();
             harmony.CreateClassProcessor(typeof(RevlineStageTransitions)).Patch();
             harmony.CreateClassProcessor(typeof(RevlineStageTransitions.ExitPatch)).Patch();
+            harmony.CreateClassProcessor(typeof(RevlineVellaBundlePatch)).Patch();
             RevlineTaxiPatch.Initialize();
             RevlineStageTransitions.Initialize();
         }

@@ -110,6 +110,8 @@ namespace Revline.Revette
             var hug = RevlineHugPose.Create(instance.celineNpc, visual, clip, npcClip, !repeatHug, HugOffset, HugRotation);
             if (hug != null && instance.revetteHugCount < 3)
                 instance.revetteHugCount++;
+            if (hug != null)
+                RevlineChallenges.Complete(RevlineChallenges.SisterlyLove);
             return hug;
         }
         private RevlineNpc vellaDj;

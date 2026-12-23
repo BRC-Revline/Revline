@@ -2,7 +2,7 @@ namespace Revline.ExpansionPak
 {
     public static class QuickRaceQueue
     {
-        public static readonly int Revision = 1; // BUMP THIS, STOP ON YOUR RIGHT FOOT DON'T FORGET IT
+        public static readonly int Revision = 2; // BUMP THIS, STOP ON YOUR RIGHT FOOT DON'T FORGET IT
 
         public static readonly string[] Tracks =
         {
@@ -39,8 +39,8 @@ namespace Revline.ExpansionPak
 
         public static readonly string[] MarioKartPack =
         {
-            "cheeseland"
-            //neo bowser needs fixes
+            "cheeseland",
+            "neobowsercity"
         };
     }
 }
