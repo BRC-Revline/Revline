@@ -51,10 +51,10 @@ namespace Revline.Plugin
 
         internal static bool IsRaceSessionActive()
         {
-            if (CarController.TimeTrialActive || CarController.OnlineRaceActive || TimeTrialManager.IsTimeTrialSessionActive)
+            if (CarController.TimeTrialActive || CarController.OnlineRaceActive || TimeTrialManager.IsTimeTrialSessionActive || TimeTrialManager.IsRaceArrivalPending || Revline.AllCityNetwork.QuickRaceManager.IsRaceArrivalActive)
                 return true;
             var onlineRaceManager = Revline.AllCityNetwork.OnlineRaceManager.Instance;
-            return onlineRaceManager != null && onlineRaceManager.InLobby;
+            return onlineRaceManager != null && onlineRaceManager.InLobby && !onlineRaceManager.LeavingLobby;
         }
 
         public KeyCode ReloadBundlesKey

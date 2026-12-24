@@ -199,6 +199,7 @@ namespace Revline.AllCityNetwork
         public IReadOnlyList<OnlineRaceLobbyInfo> Lobbies => _lobbies;
         public bool InLobby => CurrentNativeLobby != null && IsRevlineLobby(CurrentNativeLobby);
         public bool InAnyLobby => CurrentNativeLobby != null;
+        public bool LeavingLobby => _localLeavePending && !_migrationPending;
         public bool IsHost => InLobby && CurrentNativeLobby.LobbyState.HostId == LocalPlayerId;
         public bool RaceActive => _raceActive;
         public bool RaceStarted => _raceActive && _raceProgressActive;

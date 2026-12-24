@@ -133,6 +133,7 @@ namespace Revline.Common
 #if PLUGIN
         public static Func<List<MinimapMarkerInfo>> GetOnlineMinimapMarkers;
         public static Func<List<MinimapMarkerInfo>> GetGhostMinimapMarkers;
+        public static Func<List<MinimapNpcMarkerInfo>> GetNpcMinimapMarkers;
         public static Func<int> GetLocalRacePosition;
         public static Func<int?> GetChatCanvasSortingOrder;
         public static Func<bool> IsChatFocused;

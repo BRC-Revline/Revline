@@ -72,6 +72,8 @@ namespace Revline.Common
         public const string MaybeThisTime = "maybe_this_time";
         public const string ThinkYoureFast = "think_youre_fast";
         public const string OkayYoureFast = "okay_youre_fast";
+        public const string TwoSecPerSecond = "two_sec_per_second";
+        public const string NoWeakShit = "no_weak_shit";
         private const string FluoriteKart = "fluorite kart";
         private const int TourDeTorqueTracks = 10;
         private const int PowerUpParadeItems = 7;
@@ -133,10 +135,10 @@ namespace Revline.Common
             new RevlineChallenge(NoBoostNoProblem, "Lemme Go Boostless", "Win without powerslide boosts", 5, "Win a race without using any powerslide boosts."),
             new RevlineChallenge(SmokestackStumble, "Smokestack Stumble", "Fall into the smokestack", 5, "Fall in. What did you think would happen?"),
             new RevlineChallenge(MaybeThisTime, "Maybe This Time", "x100 Time Trial Attempts", 5, "Play a total of 100 Time Trial attempts. You got this!"),
-            // new RevlineChallenge(ThinkYoureFast, "Think You're Fast?", "Beat Revette's Ghosts", 10, "Beat all of Revette's ghost times in Time Trial mode."),
-            // new RevlineChallenge(OkayYoureFast, "Okay. You're Fast", "Beat Celine's Ghosts", 25, "Beat all of Celine's ghost times in Time Trial mode.")
             new RevlineChallenge(ThinkYoureFast, "Think You're Fast?", "Beat a Revette Ghost", 10, "Beat one of Revette's ghost times in Time Trial mode."),
-            new RevlineChallenge(OkayYoureFast, "Okay. You're Fast", "Beat a Celine Ghost", 25, "Beat one of Celine's ghost times in Time Trial mode.")
+            new RevlineChallenge(OkayYoureFast, "Okay. You're Fast", "Beat a Celine Ghost", 25, "Beat one of Celine's ghost times in Time Trial mode."),
+            new RevlineChallenge(TwoSecPerSecond, "2-Sec Per Second", "Beat all Revette ghosts", 50, "Beat all of Revette's ghost times in Time Trial mode."),
+            new RevlineChallenge(NoWeakShit, "No Weak Shit", "Beat all Celine ghosts", 99, "Beat all of Celine's ghost times in Time Trial mode.")
         };
 
         private static bool _raceActive;

@@ -88,7 +88,7 @@ namespace Revline.Common
                 return;
             }
             var junk = hit.GetComponentInParent<Junk>();
-            if (junk != null)
+            if (junk != null && junk.junkBehaviour != null)
                 junk.FallApart(junk.interactOn != Junk.Interact.ON_HITBOX);
         }
 

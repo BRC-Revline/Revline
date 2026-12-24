@@ -24,6 +24,7 @@ namespace Revline.Plugin.TrackSelect
     internal static class TrackSelectCatalog
     {
         private static readonly object Sync = new object();
+        private static readonly HashSet<string> ExcludedMaps = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "revline.vellacity" };
         private static Task<List<TrackSelectEntry>> _entriesTask;
 
         internal static Task<List<TrackSelectEntry>> GetEntriesAsync()
@@ -46,6 +47,8 @@ namespace Revline.Plugin.TrackSelect
                 {
                     var directory = Path.GetDirectoryName(brcMapPath);
                     var stem = Path.GetFileNameWithoutExtension(brcMapPath);
+                    if (ExcludedMaps.Contains(stem))
+                        continue;
                     var minimapPath = Path.Combine(directory, stem + ".minimap.png");
                     if (!File.Exists(minimapPath))
                         continue;

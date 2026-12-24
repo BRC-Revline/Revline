@@ -81,6 +81,9 @@ namespace Revline.Revette
         };
 
         private RevlineNpc celineNpc;
+        private RevlineNPCSpot celineSpot;
+        private static readonly System.Collections.Generic.List<MinimapNpcMarkerInfo> NpcMinimapMarkers = new System.Collections.Generic.List<MinimapNpcMarkerInfo>();
+        private GameObject celineHintShot;
         private int revetteHugCount;
         private const string HugPose = "FauxLadderLookProppelerIdle";
         private const string RepeatHugPose = "SolaceBetweenBuildingsIdle";
@@ -412,6 +415,7 @@ namespace Revline.Revette
         {
             if (!PitStopUnlocked)
                 Core.Instance?.UIManager?.ShowNotification("You're not supposed to be here yet. Go talk to <color=\"yellow\">Revette</color> in <color=\"yellow\">Hideout</color>.");
+            CarController.GetNpcMinimapMarkers = CollectNpcMinimapMarkers;
             spots.Clear();
             foreach (var spot in UnityEngine.Object.FindObjectsOfType<RevlineNPCSpot>())
             {
@@ -468,6 +472,12 @@ namespace Revline.Revette
                 : !HasFlag(RevetteVellaMet) && !HasFlag(CelineMet);
             if (!InKart && !ending && !introduction)
                 return new RevlineNpcConversation(camera, "Revette", new[] { "What happened to your kart?<br>Did you drive it into the canal?" }, voiceSource: voice, voiceClip: "rva-dialog2");
+            if (!PlayingAsCeline && !PlayingAs(Characters.dj) && HasFlag(CelineMet) && !HasFlag(CelineQuestDone) && !HasFlag(CelineSister))
+            {
+                var hint = instance != null ? instance.CreateCelineHintConversation(camera, voice) : null;
+                if (hint != null)
+                    return hint;
+            }
             if (PlayingAsCeline)
             {
                 if (HasFlag(CelineSister) || HasFlag(CelineAsPlayerLate))
@@ -626,6 +636,78 @@ namespace Revline.Revette
             return new RevlineNpcConversation(camera, "Revette", JoinLines(lineParts), finished, voiceSource: voice, lineVoices: voices);
         }
 
+        private static System.Collections.Generic.List<MinimapNpcMarkerInfo> CollectNpcMinimapMarkers()
+        {
+            NpcMinimapMarkers.Clear();
+            if (instance == null)
+                return NpcMinimapMarkers;
+            AddNpcMinimapMarker(instance.vellaRevette, RevetteCharacter.Get(), false);
+            AddNpcMinimapMarker(instance.vellaDj, Characters.dj, !HasFlag(DjVellaMet));
+            AddNpcMinimapMarker(instance.celineNpc, RevetteCharacter.GetCeline(), !HasFlag(CelineQuestDone));
+            return NpcMinimapMarkers;
+        }
+
+        private static void AddNpcMinimapMarker(RevlineNpc npc, Characters character, bool silhouette)
+        {
+            if (npc == null || !npc.gameObject.activeInHierarchy)
+                return;
+            NpcMinimapMarkers.Add(new MinimapNpcMarkerInfo { WorldPosition = npc.transform.position, Character = character, Silhouette = silhouette });
+        }
+
+        private CustomSequence CreateCelineHintConversation(GameObject camera, AudioSource voice)
+        {
+            var spot = celineNpc != null ? celineSpot : null;
+            var location = spot != null ? GetCelineHintLocation(spot.Spot) : null;
+            if (location == null)
+                return null;
+            return new RevlineNpcConversation(camera, "Revette", new[]
+            {
+                "Oh, you're looking for <color=\"yellow\">my sister</color>?",
+                "Last I saw her, she was " + location + "...",
+                "I dunno if she wants to talk to anyone, though."
+            }, lineCamera: GetCelineHintShot(spot), lineCameraIndex: 1, voiceSource: voice, voiceClip: "rva-dialog2");
+        }
+
+        private static string GetCelineHintLocation(RevlineNPCSpotId spot)
+        {
+            switch (spot)
+            {
+                case RevlineNPCSpotId.CelineQuest1:
+                    return "over by some blockades in the underpass";
+                case RevlineNPCSpotId.CelineQuest2:
+                    return "climbing onto the shipping containers near the factory";
+                case RevlineNPCSpotId.CelineQuest3:
+                    return "by where the water flows out into the ocean from the canals";
+                case RevlineNPCSpotId.CelineQuest4:
+                    return "perched on top of an awning";
+                case RevlineNPCSpotId.CelineQuest5:
+                    return "sitting over by the dumpsters next to the apartments";
+                default:
+                    return null;
+            }
+        }
+
+        private GameObject GetCelineHintShot(RevlineNPCSpot spot)
+        {
+            var sceneCamera = spot.CutsceneCamera;
+            if (sceneCamera == null || vellaRevette == null)
+                return null;
+            if (celineHintShot == null)
+            {
+                celineHintShot = new GameObject("Celine Hint Shot Camera");
+                celineHintShot.SetActive(false);
+                celineHintShot.transform.SetParent(vellaRevette.transform, false);
+                celineHintShot.AddComponent<Camera>();
+                celineHintShot.AddComponent<AudioListener>();
+                celineHintShot.AddComponent<CameraRegisterer>();
+            }
+            celineHintShot.transform.SetPositionAndRotation(sceneCamera.position, sceneCamera.rotation);
+            var source = sceneCamera.GetComponent<Camera>();
+            if (source != null)
+                celineHintShot.GetComponent<Camera>().fieldOfView = source.fieldOfView;
+            return celineHintShot;
+        }
+
         private static readonly string[] RevettePartsLines =
         {
             "I've been saving some parts for <color=\"yellow\">Cici</color>.",
@@ -689,6 +771,7 @@ namespace Revline.Revette
             else
                 spot = GetSpot(RevlineNPCSpotId.Celine);
             var quest = !HasFlag(CelineQuestDone);
+            celineSpot = spot;
             celineNpc = CreateSceneNpc("Celine NPC", character, spot, !quest, (camera, voice, currentPlayer) => CreateCelineConversation(camera, voice));
             if (celineNpc != null && quest)
             {

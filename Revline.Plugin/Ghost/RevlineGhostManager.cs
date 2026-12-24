@@ -326,6 +326,10 @@ namespace Revline.Plugin.Ghost
                 Revline.Common.RevlineChallenges.Complete(Revline.Common.RevlineChallenges.ThinkYoureFast);
             if (!data.IsChallengeCompleted(Revline.Common.RevlineChallenges.OkayYoureFast) && HasBeatenAnyPackagedGhost("celine"))
                 Revline.Common.RevlineChallenges.Complete(Revline.Common.RevlineChallenges.OkayYoureFast);
+            if (!data.IsChallengeCompleted(Revline.Common.RevlineChallenges.TwoSecPerSecond) && HasBeatenAllPackagedGhosts("revette"))
+                Revline.Common.RevlineChallenges.Complete(Revline.Common.RevlineChallenges.TwoSecPerSecond);
+            if (!data.IsChallengeCompleted(Revline.Common.RevlineChallenges.NoWeakShit) && HasBeatenAllPackagedGhosts("celine"))
+                Revline.Common.RevlineChallenges.Complete(Revline.Common.RevlineChallenges.NoWeakShit);
         }
 
         private static bool HasBeatenAnyPackagedGhost(string suffix)

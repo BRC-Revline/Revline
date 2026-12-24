@@ -18,7 +18,7 @@ namespace Revline.Plugin
         {
             var raceSessionActive = PluginCarConfig.IsRaceSessionActive();
             var onlineRaceManager = Revline.AllCityNetwork.OnlineRaceManager.Instance;
-            var canInteract = !raceSessionActive && (onlineRaceManager == null || !onlineRaceManager.InAnyLobby) && !CarSpeedometerHud.DebugItemMenuVisible;
+            var canInteract = !raceSessionActive && (onlineRaceManager == null || !onlineRaceManager.InAnyLobby || onlineRaceManager.LeavingLobby) && !CarSpeedometerHud.DebugItemMenuVisible;
             CarController.CanInteract = canInteract;
             var world = WorldHandler.instance;
             UpdateKartHud(world, canInteract);

@@ -260,6 +260,7 @@ namespace Revline.Plugin
         }
 
         public static bool IsTimeTrialSessionActive => _instance != null && _instance._active && !_instance._onlineRaceSessionActive;
+        public static bool IsRaceArrivalPending => _instance != null && _instance._travelBeginPending;
 
         public static void RestartTimeTrial()
         {

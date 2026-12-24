@@ -281,6 +281,7 @@ namespace Revline.AllCityNetwork
         public static QuickRaceManager Instance { get; private set; }
         public static bool IsWaiting => Instance != null && Instance.PopupMessage != QuickRacePopupMessage.None;
         public static bool IsGetReadyShowing => Instance != null && Instance._state != QuickRaceState.Idle && Instance.PopupMessage == QuickRacePopupMessage.GetReady;
+        public static bool IsRaceArrivalActive => Instance != null && Instance._raceArrivalActive;
         public static bool IsWaitingForArrival => Instance != null && Instance._arrivedTime >= 0f && (Instance._state == QuickRaceState.Preparing || Instance._state == QuickRaceState.Traveling);
         public QuickRaceState State => _state;
         public bool IsActive => _state != QuickRaceState.Idle;

@@ -16,6 +16,13 @@ namespace Revline.Common
         public int Position;
     }
 
+    public struct MinimapNpcMarkerInfo
+    {
+        public Vector3 WorldPosition;
+        public Characters Character;
+        public bool Silhouette;
+    }
+
     public sealed class MinimapHud : MonoBehaviour
     {
         public static MinimapHud Instance { get; private set; }
@@ -93,6 +100,9 @@ namespace Revline.Common
         private readonly List<MarkerVisual> _ghostMarkers = new List<MarkerVisual>();
         private readonly List<ushort> _staleMarkerIds = new List<ushort>();
         private readonly List<MarkerVisual> _orderedMarkers = new List<MarkerVisual>();
+        private readonly List<MarkerVisual> _npcMarkers = new List<MarkerVisual>();
+        private static Texture2D _silhouetteGraffTexture;
+        private static bool _silhouetteGraffLoaded;
 
         private void Awake()
         {
@@ -136,6 +146,54 @@ namespace Revline.Common
             UpdateLocalMarker();
             UpdateGhostMarkers();
             UpdateRemoteMarkers();
+            UpdateNpcMarkers();
+        }
+
+        private void UpdateNpcMarkers()
+        {
+            var markers = CarController.GetNpcMinimapMarkers != null ? CarController.GetNpcMinimapMarkers() : null;
+            var count = 0;
+            if (markers != null)
+            {
+                for (var i = 0; i < markers.Count; i++)
+                {
+                    var info = markers[i];
+                    Texture texture = null;
+                    if (info.Silhouette)
+                        texture = GetSilhouetteGraffTexture();
+                    else
+                    {
+                        var sprayIcon = GetSprayIconSprite(info.Character);
+                        if (sprayIcon != null)
+                            texture = sprayIcon.texture;
+                    }
+                    if (texture == null)
+                        continue;
+                    if (count >= _npcMarkers.Count)
+                        _npcMarkers.Add(CreateMarkerVisual("NPC Marker " + count, MarkerSize));
+                    var visual = _npcMarkers[count++];
+                    visual.DotImage.gameObject.SetActive(false);
+                    visual.SprayImage.gameObject.SetActive(true);
+                    visual.SprayImage.texture = texture;
+                    visual.SprayImage.color = Color.white;
+                    visual.Root.SetActive(true);
+                    visual.RectTransform.anchoredPosition = WorldToAnchoredPosition(info.WorldPosition);
+                    visual.RectTransform.SetAsLastSibling();
+                }
+            }
+
+            for (var i = count; i < _npcMarkers.Count; i++)
+                _npcMarkers[i].Root.SetActive(false);
+        }
+
+        private static Texture2D GetSilhouetteGraffTexture()
+        {
+            if (!_silhouetteGraffLoaded)
+            {
+                _silhouetteGraffLoaded = true;
+                _silhouetteGraffTexture = RevlineCommonAssets.GetTexture("silhouettegraff.png");
+            }
+            return _silhouetteGraffTexture;
         }
 
         private void UpdateChatTransparency()
@@ -255,6 +313,8 @@ namespace Revline.Common
                     marker.Root.SetActive(false);
             for (var i = 0; i < _ghostMarkers.Count; i++)
                 _ghostMarkers[i].Root.SetActive(false);
+            for (var i = 0; i < _npcMarkers.Count; i++)
+                _npcMarkers[i].Root.SetActive(false);
         }
 
         private Vector2 WorldToAnchoredPosition(Vector3 worldPosition)
